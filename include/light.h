@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 17:48:46 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/12 18:40:36 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:48:09 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,7 @@
 typedef struct s_light
 {
     //t_vec3 lv;
-    t_color color;
-    int intensity;
+    t_color intensity;
     t_point position;
 }t_light;
 
