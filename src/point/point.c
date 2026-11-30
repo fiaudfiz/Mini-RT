@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 21:15:24 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/25 18:01:42 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/11/30 14:52:28 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,13 +62,13 @@ bool    equal(float a, float b)
     return (false);
 }
 
-t_point add_point_vec3(t_point *p, t_vec3 *v)
+t_point add_point_vec3(t_point p, t_vec3 v)
 {
     t_point new;
 
-    new.x = p->x + v->x;
-    new.y = p->y + v->y;
-    new.z = p->z + v->z;
+    new.x = p.x + v.x;
+    new.y = p.y + v.y;
+    new.z = p.z + v.z;
     //color
     return (new);
 }
