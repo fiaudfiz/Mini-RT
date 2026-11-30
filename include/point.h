@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 12:32:28 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/25 18:02:23 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/11/30 14:53:26 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ t_point add_point (t_point a, t_point b);
 t_vec3 sub_point (t_point a, t_point b);
 t_point mul_point_by_nb ( t_point a, int b);
 t_point div_point_by_nb (t_point a, int b);
-t_point add_point_vec3(t_point *p, t_vec3 *v);
+t_point add_point_vec3(t_point p, t_vec3 v);
 bool    equal(float a, float b);
 
 
