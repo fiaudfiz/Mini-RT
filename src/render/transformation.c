@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 19:57:58 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/25 17:55:55 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/11/30 14:47:47 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 #include "ray.h"
 #include "math.h"
 
-t_matrix4    *translation(float x, float y, float z)
+t_matrix4    translation(float x, float y, float z)
 {
     float new[16];
 
@@ -40,7 +40,7 @@ t_matrix4    *translation(float x, float y, float z)
     return (create_matrix4(new));
 }
 
-t_matrix4    *scaling(float x, float y, float z)
+t_matrix4    scaling(float x, float y, float z)
 {
     float new[16];
 
@@ -63,7 +63,7 @@ t_matrix4    *scaling(float x, float y, float z)
     return (create_matrix4(new));
 }
 
-t_matrix4    *rotation_x(float angle)
+t_matrix4    rotation_x(float angle)
 {
     float new[16];
 
@@ -86,7 +86,7 @@ t_matrix4    *rotation_x(float angle)
     return (create_matrix4(new));
 }
 
-t_matrix4    *rotation_y(float angle)
+t_matrix4    rotation_y(float angle)
 {
     float new[16];
 
@@ -109,7 +109,7 @@ t_matrix4    *rotation_y(float angle)
     return (create_matrix4(new));
 }
 
-t_matrix4    *rotation_z(float angle)
+t_matrix4    rotation_z(float angle)
 {
     float new[16];
 
@@ -132,7 +132,7 @@ t_matrix4    *rotation_z(float angle)
     return (create_matrix4(new));
 }
 
-t_matrix4 *shearing(float x_y, float x_z, float y_x, float y_z, float z_x, float z_y)
+t_matrix4 shearing(float x_y, float x_z, float y_x, float y_z, float z_x, float z_y)
 {
     float   new[16];
 
@@ -155,12 +155,12 @@ t_matrix4 *shearing(float x_y, float x_z, float y_x, float y_z, float z_x, float
     return (create_matrix4(new));
 }
 
-t_ray   *transform(t_ray *r, t_matrix4 *t)
+t_ray   transform(t_ray r, t_matrix4 t)
 {
     t_ray new;
 
-    new.direction = *mult_matrix4_vec3(t, &r->direction);
-    new.origin  = mult_matrix4_point(t, &r->origin);
+    new.direction = mult_matrix4_vec3(t, r.direction);
+    new.origin  = mult_matrix4_point(t, r.origin);
 }
 
 void    set_transform(t_shape *s)
