@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 12:35:11 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/30 14:30:45 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:54:09 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ typedef struct matrix2
     int     y_size;
 } t_matrix2;
 
-
+    
 t_point mult_matrix_point(t_matrix4 a, t_point b);
 t_matrix4 create_matrix4(float matrix[16]);
 t_matrix3 create_matrix3(float matrix[9]);
