@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 15:25:24 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/25 15:41:18 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:05:09 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ typedef struct s_shape_pool //case du tableau pour un seul type ex sphere
 typedef struct s_material
 {
     t_color color;
-    float   ambient;
+    float   ambiant;
     float   diffuse;
     float   specular;
     float   shininess;
@@ -80,10 +80,24 @@ typedef struct s_cylinder
     t_matrix4    transform;
 }   t_cylinder;
 
-/*typedef struct s_xs
+typedef struct s_pyramid
 {
-    //count
-} t_xs;*/
+    t_vec3   position;
+    t_vec3  normal;
+    t_matrix4   transform;
+} t_pyramid;
+
+typedef struct s_plane
+{
+    t_vec3  position;
+    t_matrix4   transform;
+} t_plane;
+
+typedef struct s_triangle
+{
+    t_vec3 position;
+    t_matrix4   transform;
+} t_triangle;
 
 typedef struct s_scene
 {
@@ -95,21 +109,18 @@ typedef struct s_scene
     uint32_t        material_count; //nombre total de material differents
 }   t_scene;
 
-/*
-bool    intersect_sphere(const t_sphere *sphere, t_ray *ray);
-bool    intersect_plane(const t_plane *plane, t_ray *ray);
-bool    intersect_cylinder(const t_cylinder *cylinder, t_ray *ray);
-bool    intersect_pyramid(const t_pyramid *pyramid, t_ray *ray);
+bool    intersect_sphere(const t_sphere *sphere, t_ray ray);
+bool    intersect_plane(const t_plane *plane, t_ray ray);
+bool    intersect_cylinder(const t_cylinder *cylinder, t_ray ray);
+bool    intersect_pyramid(const t_pyramid *pyramid, t_ray ray);
 
 t_vec3  normal_at_shape(t_scene *scene, const t_shape *shape,
             t_vec3 point);
 
-t_aabb  bounds_of_shape(t_scene *scene, const t_shape *shape);
+/*t_aabb  bounds_of_shape(t_scene *scene, const t_shape *shape);*/
 
 bool    intersect_shape(t_scene *scene, const t_shape *shape,
             t_ray *ray);
-
-*/
 
 
 #endif
