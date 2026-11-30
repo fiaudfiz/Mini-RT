@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 12:27:53 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/23 20:10:09 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:42:23 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,11 @@ typedef struct s_vec3
 
 float vec3_lenght(t_vec3 a);
 t_vec3  normalize_vec3 (t_vec3 a);
-int dot(t_vec3 *a, t_vec3 *b);
+float dot(t_vec3 a, t_vec3 b);
 t_vec3  cross(t_vec3 a, t_vec3 b);
-t_vec3 div_vec3_scalar(t_vec3 *v, float t);
-t_vec3 mul_vec3_scalar(t_vec3 *v, float t);
+t_vec3 div_vec3_scalar(t_vec3 v, float t);
+t_vec3 mul_vec3_scalar(t_vec3 v, float t);
+t_vec3 sub_vec3( t_vec3 a, t_vec3 b);
+t_vec3 normal_at_sphere(t_sphere s, t_point p);
 
 #endif
