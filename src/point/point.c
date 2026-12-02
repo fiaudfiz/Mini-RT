@@ -6,15 +6,14 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 21:15:24 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/30 14:52:28 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:49:38 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "point.h"
+#include "geometry_type.h"
 #include <stdbool.h>
 #include "minirt.h"
 #include <math.h>
-#include "vec3.h"
 
 t_point add_point (t_point a, t_point b)
 {
@@ -57,7 +56,7 @@ t_point div_point_by_nb (t_point a, int b)
 
 bool    equal(float a, float b)
 {
-    if (abs(a - b) < EPSILON)
+    if (fabsf(a - b) < EPSILON)
         return (true);
     return (false);
 }
@@ -69,6 +68,5 @@ t_point add_point_vec3(t_point p, t_vec3 v)
     new.x = p.x + v.x;
     new.y = p.y + v.y;
     new.z = p.z + v.z;
-    //color
     return (new);
 }

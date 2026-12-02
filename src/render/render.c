@@ -6,73 +6,121 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 10:10:59 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/30 19:35:44 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:01:13 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 #include "ray.h"
 #include "mlx.h"
+#include <stdio.h>
+#include <time.h>
 
-float *intersect_world(t_world w, t_ray r)
+bool	intersect_world(t_world *world, t_ray ray, t_intersections *xs)
 {
-    int i;
-    t_intersection *tab;
+	t_shape		*shape;
+	t_sphere	*spheres;
+	t_plane		*planes;
+	t_triangle	*triangles;
+	uint32_t	i;
 
-    i = 0;
+	i = 0;
+	while (i < world->scene.shape_count)
+	{
+		shape = &world->scene.shapes[i];
+		if (shape->type == SHAPE_SPHERE)
+		{
+			spheres = world->scene.pools[SHAPE_SPHERE].data;
+			if (!intersect_sphere(xs, &spheres[shape->index],
+					*shape, ray))
+				return (false);
+		}
+		else if (shape->type == SHAPE_PLANE)
+		{
+			planes = world->scene.pools[SHAPE_PLANE].data;
+			if (!intersect_plane(xs, planes[shape->index],
+					*shape, ray))
+				return (false);
+		}
+		else if (shape->type == SHAPE_CYLINDER)
+		{
+			if (!intersect_cylinder(xs, *shape, ray))
+				return (false);
+		}
+		else if (shape->type == SHAPE_TRIANGLE)
+		{
+			triangles = world->scene.pools[SHAPE_TRIANGLE].data;
+			if (!intersect_triangle(xs, triangles[shape->index], *shape, ray))
+				return (false);
+		}
+		else
+			return (false);
+		i++;
+	}
+	return (true);
+}
 
-    while (i < w.total_shapes)
-    {
-        tab = intersect_sphere(w.scene.pools[SHAPE_SPHERE].data[i], r); //should return every intersections in ascending order
-        i++;
-    }
-    return (tab);
-} //tableau de pointeur de fonction en fonction du type de la shape
-// fontion qui va nous couter le plus du projet en cycle CPU
-
-t_ray   ray_for_pixel (t_cam c, int px, int py)
+t_ray   ray_for_pixel(t_cam c, int px, int py)
 {
-    float world_x;
-    float world_y;
-    t_ray   new;
-    t_point pixel;
-    t_point p;
+    float       world_x;
+    float       world_y;
+    float       x_offset;
+    float       y_offset;
+    t_ray       new;
+    t_point     pixel;
+    t_matrix4  inv;
 
-    int x_offset = (px + 0.5) * c.pixel_size;
-    int y_offset = (py + 0.5) * c.pixel_size;
+    x_offset = (px + 0.5f) * c.pixel_size;
+    y_offset = (py + 0.5f) * c.pixel_size;
     world_x = c.half_width - x_offset;
     world_y = c.half_height - y_offset;
-    p.x = world_x;
-    p.y = world_y;
-    p.z = -1.0f;
-    pixel  = mult_matrix4_point(inverse(c.transformation), p);
-    new.origin = mult_matrix4_point(inverse(c.transformation), c.position); //dans le livre cest 0 0 0
+    pixel.x = world_x;
+    pixel.y = world_y;
+    pixel.z = -1.0f;
+    inv = inverse(c.transformation);
+    pixel = mult_matrix4_point(inv, pixel);
+    pixel.x += c.position.x;
+    pixel.y += c.position.y;
+    pixel.z += c.position.z;
+    new.origin = c.position;
     new.direction = normalize_vec3(sub_point(pixel, new.origin));
     return (new);
 }
 
-
-void    render(t_minirt m)
+void    render(t_minirt *m)
 {
-    int i = 0;
-    int j = 0;
-    t_ray   r;
-    int     *pixel_ptr;
-    t_color c;
+    int     x;
+    int     y;
+    t_ray   ray;
+    t_color color;
+    struct timespec start;
+    struct timespec end;
 
-    pixel_ptr = (int *)m.addr;
-    while (i < m.world.canva.height)
+    clock_gettime(CLOCK_MONOTONIC, &start);
+    y = 0;
+    while (y < m->world.canva.height)
     {
-        j = 0;
-        while (j < m.world.canva.width)
+        x = 0;
+        while (x < m->world.canva.width)
         {
-            r = ray_for_pixel(m.camera, i, j);
-            c = color_at(m.world, r);
-            write_pixel(m, i, j, c, &pixel_ptr);
-            j++;
+            ray = ray_for_pixel(m->camera, x, y);
+            if ((x == 0 && y == 0) || (x == 500 && y == 500))
+            {
+                printf("Pixel: %d %d\n", x, y);
+                printf("Origin: %f %f %f\n",
+                    ray.origin.x, ray.origin.y, ray.origin.z);
+                printf("Direction: %f %f %f\n",
+                ray.direction.x, ray.direction.y, ray.direction.z);
+            }
+            color = color_at(m->world, ray);
+            write_pixel(m, x, y, color);
+            x++;
         }
-        i++;
+        y++;
     }
-    mlx_put_image_to_window(m.mlx, m.win, m.img, 0, 0);
-    return ;
+    clock_gettime(CLOCK_MONOTONIC, &end);
+    printf("Render time: %.3f seconds\n",
+        (end.tv_sec - start.tv_sec)
+        + (end.tv_nsec - start.tv_nsec) / 1000000000.0);
+    mlx_put_image_to_window(m->mlx, m->win, m->img, 0, 0);
 }

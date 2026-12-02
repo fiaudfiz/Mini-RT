@@ -6,30 +6,40 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 23:16:28 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/30 14:33:08 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:33:24 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "matrix.h"
 #include <stdbool.h>
-#include "tuple.h"
-#include "vec3.h"
+#include "ft_memory.h"
+#include "geometry_type.h"
+#include "minirt.h"
+#include <math.h>
 
 t_matrix4 create_matrix4(float matrix[16])
 {
     t_matrix4 new;
 
-    new.matrix = matrix;
+    ft_memcpy(new.matrix, matrix, 16 * sizeof(float));
     new.x_size = 4;
     new.y_size = 4;
     return (new);
 }
 
-t_matrix4   identity_matrix4(void)
+t_matrix4 identity_matrix4(void)
 {
     t_matrix4 new;
+    int         i;
 
-    new.matrix = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
+    i = 0;
+    while (i < 16)
+    {
+        new.matrix[i] = 0;
+        if (i % 5 == 0)
+            new.matrix[i] = 1;
+        i++;
+    }
     new.x_size = 4;
     new.y_size = 4;
     return (new);
@@ -39,7 +49,7 @@ t_matrix2 create_matrix2(float matrix[4])
 {
     t_matrix2 new;
 
-    new.matrix = matrix;
+    ft_memcpy(new.matrix, matrix, 4 * sizeof(float));
     new.x_size = 2;
     new.y_size = 2;
     return (new);
@@ -49,7 +59,7 @@ t_matrix3 create_matrix3(float matrix[9])
 {
     t_matrix3 new;
 
-    new.matrix = matrix;
+    ft_memcpy(new.matrix, matrix, 9 * sizeof(float));
     new.x_size = 3;
     new.y_size = 3;
     return (new);
@@ -87,7 +97,7 @@ t_matrix4 mult_matrix4(t_matrix4 a, t_matrix4 b)
     return (new);
 }
 
-t_point mult_matrix_point(t_matrix4 a, t_point b)
+t_point mult_matrix4_point(t_matrix4 a, t_point b)
 {
     t_point new;
 
@@ -178,7 +188,6 @@ float minor(t_matrix4 a, int row, int col)
 
     new = submatrix4(a, row, col);
     det = determinant3(new);
-    free(new);
     return (det);
 }
 
@@ -200,8 +209,8 @@ t_matrix4 inverse(t_matrix4 a)
     int j;
 
     det = determinant4(a);
-    if (det == 0)
-        return (NULL);
+    if (fabs(det) < EPSILON)
+        return (identity_matrix4());
     i = 0;
     while (i < 4)
     {
@@ -214,4 +223,58 @@ t_matrix4 inverse(t_matrix4 a)
         i++;
     }
     return (new);
+}
+
+t_matrix2	submatrix3(t_matrix3 a, int row, int col)
+{
+	t_matrix2	new;
+	int			i;
+	int			j;
+	int			k;
+
+	new.x_size = 2;
+	new.y_size = 2;
+	i = 0;
+	k = 0;
+	while (i < 3)
+	{
+		j = 0;
+		while (j < 3)
+		{
+			if (i != row && j != col)
+			{
+				new.matrix[k] = a.matrix[i * 3 + j];
+				k++;
+			}
+			j++;
+		}
+		i++;
+	}
+	return (new);
+}
+
+float	determinant2(t_matrix2 a)
+{
+	return (a.matrix[0] * a.matrix[3]
+		- a.matrix[1] * a.matrix[2]);
+}
+
+float	determinant3(t_matrix3 a)
+{
+	t_matrix2	sub;
+	float		det;
+	int			col;
+
+	det = 0.0f;
+	col = 0;
+	while (col < 3)
+	{
+		sub = submatrix3(a, 0, col);
+		if (col % 2 == 0)
+			det += a.matrix[col] * determinant2(sub);
+		else
+			det -= a.matrix[col] * determinant2(sub);
+		col++;
+	}
+	return (det);
 }

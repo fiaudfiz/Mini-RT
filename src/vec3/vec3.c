@@ -6,13 +6,14 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 21:39:13 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/30 18:40:26 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:51:23 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "vec3.h"
+#include "geometry_type.h"
 #include <math.h>
 #include "matrix.h"
+#include "shape.h"
 
 float vec3_lenght(t_vec3 a)
 {
@@ -66,36 +67,6 @@ t_vec3 div_vec3_scalar(t_vec3 v, float t)
         return (new);
     }
     return (v);
-}
-
-t_vec3 normal_at_sphere(t_sphere s, t_point p)
-{
-    t_point object_point;
-    t_vec3 object_normal;
-    t_vec3 world_normal;
-
-    object_point = mult_matrix4_point(inverse(s.transform), p);
-    object_normal = sub_point(object_point, s.center);
-    world_normal = mult_matrix4_vec3(transpose_matrix(inverse(s.transform)), object_normal);
-    return (normalize_vec3(world_normal));
-}
-
-t_vec3 local_normal_at_plane(t_plane pl, t_point local_point)
-{
-    
-}
-
-
-t_vec3 normal_at_plane(t_plane pl, t_point p)
-{
-    t_point local_point;
-    t_vec3  local_normal;
-    t_vec3 world_normal;
-
-    local_point = mult_matrix4_point(inverse(pl.transform), p);
-    local_normal = local_normal_at_plane(pl, local_point);
-    world_normal = mult_matrix4_vec3(transpose_matrix(inverse(pl.transform)), local_normal);
-    return (normalize_vec3(world_normal));
 }
 
 t_vec3 sub_vec3( t_vec3 a, t_vec3 b)

@@ -6,14 +6,12 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 19:57:58 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/30 14:47:47 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:39:07 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
-#include "vec3.h"
 #include "matrix.h"
-#include "tuple.h"
 #include "ray.h"
 #include "math.h"
 
@@ -161,9 +159,10 @@ t_ray   transform(t_ray r, t_matrix4 t)
 
     new.direction = mult_matrix4_vec3(t, r.direction);
     new.origin  = mult_matrix4_point(t, r.origin);
+    return (new);
 }
 
-void    set_transform(t_shape *s)
+/*void    set_transform(t_shape *s)
 {
     
-}
+}*/
