@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 12:35:11 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/30 19:54:09 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/02 16:23:37 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define MATRIX_H
 
 #include <stdbool.h>
+#include "geometry_type.h"
 
 typedef struct s_matrix4
 {
@@ -52,5 +53,8 @@ float minor(t_matrix4 a, int row, int col);
 float cofactor(t_matrix4 a, int row, int col);
 t_matrix4 inverse(t_matrix4 a);
 t_matrix4   identity_matrix4(void);
+t_matrix2	submatrix3(t_matrix3 a, int row, int col);
+float		determinant2(t_matrix2 a);
+float		determinant3(t_matrix3 a);
 
 #endif
