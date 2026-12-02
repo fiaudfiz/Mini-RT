@@ -6,16 +6,15 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:09:31 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/30 14:40:27 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:38:34 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
-#include "vec3.h"
 #include "matrix.h"
-#include "point.h"
 #include <math.h>
 #include "render.h"
+#include "geometry_type.h"
 
 t_cam new_camera(int h_size_new, int v_size_new, float new_angle)
 {
@@ -24,9 +23,9 @@ t_cam new_camera(int h_size_new, int v_size_new, float new_angle)
     new.h_size = h_size_new;
     new.v_size = v_size_new;
     new.view_angle = new_angle;
-    new.transformation = identity_matrix4(); //fonction a faire
+    new.transformation = identity_matrix4();
     new.half_view = tan(new.view_angle / 2);
-    new.aspect = new.h_size / new.v_size;
+    new.aspect = (float)new.h_size / (float)new.v_size;
     if (new.aspect >= 1)
     {
         new.half_height = new.half_view / new.aspect;
@@ -38,6 +37,7 @@ t_cam new_camera(int h_size_new, int v_size_new, float new_angle)
         new.half_height = new.half_view;
     }
     new.pixel_size = (new.half_width * 2) / new.h_size;
+    return (new);
 }
 
 t_matrix4 view_transform(t_point from, t_point to, t_vec3 up)
