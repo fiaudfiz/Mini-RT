@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 12:39:58 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/30 17:09:42 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/02 17:31:58 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,15 +29,10 @@
 # define EPSILON 0.0001f
 
 #include "shape.h"
-#include "world.h"
 #include "ray.h"
+#include "light.h"
+#include "render.h"
 
-typedef struct s_color
-{
-    float   r;
-    float   g;
-    float   b;
-} t_color;
 
 typedef struct  s_pixel
 {
@@ -52,6 +47,14 @@ typedef struct s_canva
     int height;
     t_pixel **tab_of_pixel;
 } t_canva;
+
+typedef struct s_world
+{
+    t_light light; //tavleau si plusieurs lumieres
+    t_scene scene;
+    t_canva canva;
+    int     total_shapes;
+} t_world;
 
 typedef struct  s_cam
 {
@@ -81,10 +84,21 @@ typedef struct s_minirt
     int     endian;
 } t_minirt;
 
-t_color create_color(float r, float g, float b);
-t_color mult_color_scalar(t_color c, float t);
-t_color mult_color(t_color a, t_color b);
-t_color add_color(t_color a, t_color b);
+
+
+t_comps  prepare_computation(t_intersection *i, t_ray r,
+            t_world world);
+bool    intersect_world(t_world *world, t_ray r, t_intersections *xs);
+t_color shade_hit(t_world w, t_comps comps);
+bool    is_shadowed(t_world w, t_point p);
+int	create_canva(t_minirt *minirt);
+t_vec3 normal_at(t_world world, t_shape shape, t_point p);
+t_vec3 normal_at_sphere(t_sphere s, t_point p);
 t_color color_at(t_world w, t_ray r);
+bool    intersect_world(t_world *world, t_ray ray, t_intersections *xs);
+void    render(t_minirt *m);
+t_ray   ray_for_pixel(t_cam c, int px, int py);
+t_cam new_camera(int h_size_new, int v_size_new, float new_angle);
+void	write_pixel(t_minirt *m, int x, int y, t_color color);
 
 #endif
