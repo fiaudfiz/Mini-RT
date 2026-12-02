@@ -6,15 +6,15 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 17:48:46 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/11/30 16:48:09 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:11:58 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIGHT_H
 # define LIGHT_H
 
-#include "vec3.h"
-#include "minirt.h"
+#include "geometry_type.h"
+#include "shape.h"
 
 typedef struct s_light
 {
@@ -22,6 +22,9 @@ typedef struct s_light
     t_color intensity;
     t_point position;
 }t_light;
+
+t_color lightning(t_material m, t_light l, t_point p ,t_vec3 eyev, t_vec3 normal_v, bool shadowed);
+t_vec3  reflect(t_vec3 in, t_vec3 normal);
 
 
 #endif
