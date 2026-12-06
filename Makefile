@@ -1,7 +1,7 @@
 NAME = miniRT
 
-CC = gcc
-CFLAGS = -Wall -Wextra -Werror
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -Wno-error=incompatible-pointer-types -O3 -g
 INCLUDES = -Iinclude -Isrc/lib/libft/include \
            -Isrc/lib/minilibx-linux
 
@@ -22,13 +22,13 @@ SRCS = src/core/main.c \
        src/light/light.c \
        src/matrix/matrix.c \
        src/parser/parser.c \
-       src/point/point.c \
        src/ray/ray.c \
        src/render/render.c \
        src/render/transformation.c \
        src/tuple/tuple.c \
-	   src/ray/normal.c \
-       src/vec3/vec3.c
+	src/ray/normal.c \
+       src/core/pool.c \
+       src/core/handler.c \
 
 OBJ_DIR = obj/
 OBJS = $(SRCS:src/%.c=$(OBJ_DIR)%.o)
