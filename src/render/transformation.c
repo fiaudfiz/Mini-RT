@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 19:57:58 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/05 20:20:56 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/06 22:07:02 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,11 +153,11 @@ t_matrix4 shearing(float x_y, float x_z, float y_x, float y_z, float z_x, float 
     return (create_matrix4(new));
 }
 
-t_ray   transform(t_ray r, t_matrix4 t)
+t_ray transform(const t_ray *r, const t_matrix4 *t)
 {
     t_ray new;
 
-    new.direction = mult_matrix4_vec3(t, r.direction);
-    new.origin  = mult_matrix4_point(t, r.origin);
+    new.direction = mult_matrix4_vec3(t, &r->direction);
+    new.origin = mult_matrix4_point(t, &r->origin);
     return (new);
 }

@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 20:33:54 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/05 20:41:22 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:27:17 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ bool    intersect_sphere(t_intersections *xs, const t_sphere *sphere,
     float      t2;
     t_vec3     sphere_to_ray;
 
-    local_ray = transform(*ray, sphere->inverse_transform);
+    local_ray = transform(ray, &sphere->inverse_transform);
     sphere_to_ray = sub_point(local_ray.origin, sphere->center);
     a = dot(local_ray.direction, local_ray.direction);
     b = 2.0f * dot(local_ray.direction, sphere_to_ray);

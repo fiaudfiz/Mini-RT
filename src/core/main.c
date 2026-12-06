@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:31:12 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/06 20:39:15 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:13:59 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -146,7 +146,7 @@ static bool add_sphere(t_scene *scene, t_point center, int material_id)
         return (false);
     return (add_shape_ref(scene, SHAPE_SPHERE, material_id));
 }
-
+/*
 static bool add_plane(t_scene *scene, t_point position,
         t_vec3 normal, int material_id)
 {
@@ -410,7 +410,7 @@ static bool init_scene(t_minirt *m)
         return (false);
     return (init_decoration(scene));
 }
-/*
+
 int main(void)
 {
     t_minirt minirt;
@@ -434,7 +434,7 @@ int main(void)
     mlx_loop(minirt.mlx);
     pool_destroy(pool);
     return (0);
-}*/
+}
 
 
 int main(void)
@@ -454,7 +454,7 @@ int main(void)
     return (0);
 }
 
-/*
+*/
 
 static bool init_spheres(t_scene *scene)
 {
@@ -510,7 +510,9 @@ int main(void)
     if (create_canva(&minirt))
         return (1);
     render(&minirt);
+    mlx_hook(minirt.win, 2, 1L << 0, key_handler, &minirt);
+    mlx_hook(minirt.win, 17, 0, close_handler, &minirt);
+    mlx_hook(minirt.win, 12, 0, handle_expose, &minirt);
     mlx_loop(minirt.mlx);
     return (0);
 }
-*/

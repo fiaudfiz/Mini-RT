@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:09:31 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/05 15:14:02 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:44:11 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,5 +49,6 @@ t_matrix4 view_transform(t_point from, t_point to, t_vec3 up)
     t_vec3 true_up = cross(left, forward);
     float   matrix[16] = {left.x, left.y, left.z, 0, true_up.x, true_up.y, true_up.z, 0, -forward.x, -forward.y, -forward.z, 0, 0, 0, 0, 1};
     t_matrix4 orientation = create_matrix4(matrix);
-    return (mult_matrix4(orientation, translation(-from.x, -from.y, -from.z)));
+    t_matrix4   tr = translation(-from.x, -from.y, -from.z);
+    return (mult_matrix4(&orientation, &tr));
 }

@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 10:10:59 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/06 20:37:53 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/06 21:48:13 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ t_ray   ray_for_pixel(t_cam c, int px, int py)
     pixel.x = world_x;
     pixel.y = world_y;
     pixel.z = -1.0f;
-    pixel = mult_matrix4_point(c.inverse_transformation, pixel);
+    pixel = mult_matrix4_point(&c.inverse_transformation, &pixel);
     pixel.x += c.position.x;
     pixel.y += c.position.y;
     pixel.z += c.position.z;
