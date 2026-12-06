@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 18:17:04 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/05 20:41:52 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/06 22:54:00 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ t_matrix4    rotation_x(float angle);
 t_matrix4    rotation_y(float angle);
 t_matrix4    rotation_z(float angle);
 t_matrix4 shearing(float x_y, float x_z, float y_x, float y_z, float z_x, float z_y);
-t_ray   transform(t_ray r, t_matrix4 t);
 bool    intersect_sphere(t_intersections *xs, const t_sphere *sphere,
             t_shape shape, const t_ray *ray);
 bool	intersect_plane(t_intersections *xs, const t_plane *plane,
@@ -43,5 +42,6 @@ bool    intersect_cylinder(t_intersections *xs, t_shape shape,
             t_ray ray);
 bool    intersect_triangle(t_intersections *xs, const t_triangle *triangle,
             t_shape shape, const t_ray *ray);
+t_ray transform(const t_ray *r, const t_matrix4 *t);
 
 #endif
