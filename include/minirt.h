@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 12:39:58 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/03 12:25:06 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:32:28 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,10 @@
 #  define WIN_HEIGHT 800
 # endif
 
+# define TILE_SIZE 32
+# define TILES_X ((WIN_WIDTH + TILE_SIZE - 1) / TILE_SIZE)
+# define TILES_Y ((WIN_HEIGHT + TILE_SIZE - 1) / TILE_SIZE)
+# define NB_TILES (TILES_X * TILES_Y)
 
 # define EPSILON 0.0001f
 
@@ -32,6 +36,30 @@
 #include "ray.h"
 #include "light.h"
 #include "render.h"
+#include "pool.h"
+
+typedef struct s_tile          t_tile;
+typedef struct s_render_pool   t_render_pool;
+typedef struct s_minirt        t_minirt;
+
+typedef struct s_tile
+{
+	int x0;
+	int	y0;
+	int	xf;
+	int	yf;
+	int	index;
+	t_render_pool *render;
+}t_tile;
+
+typedef struct s_render_pool
+{
+	t_tile tiles[NB_TILES];
+	t_minirt *m;
+	int pending;
+	pthread_mutex_t mutex_render;
+	pthread_cond_t	cond_pending;
+}t_render_pool;
 
 
 typedef struct  s_pixel
@@ -60,6 +88,7 @@ typedef struct  s_cam
 {
     t_point position;
     t_matrix4 transformation;
+    t_matrix4 inverse_transformation;
     t_color color;
     int h_size;
     int v_size;
@@ -82,8 +111,17 @@ typedef struct s_minirt
     int     bits_per_pixel;
     int     line_lenght;
     int     endian;
+    t_pool *pool;
+    t_render_pool *render;
 } t_minirt;
 
+
+static inline bool    equal(float a, float b)
+{
+    if (fabsf(a - b) < EPSILON)
+        return (true);
+    return (false);
+}
 
 
 t_comps  prepare_computation(t_intersection *i, t_ray r,
@@ -100,5 +138,13 @@ void    render(t_minirt *m);
 t_ray   ray_for_pixel(t_cam c, int px, int py);
 t_cam new_camera(int h_size_new, int v_size_new, float new_angle);
 void	write_pixel(t_minirt *m, int x, int y, t_color color);
+void	render_tile(void *arg);
+void	render_frame(t_render_pool *render, t_pool *pool);
+void	render_init(t_render_pool *render, t_minirt *minirt);
+int	key_handler(int key, void *param);
+int	close_handler(void *param);
+int	handle_expose(void *param);
+void    destroy_minirt(t_minirt *minirt);
+bool    equal(float a, float b);
 
 #endif
