@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 19:57:58 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/02 16:39:07 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:20:56 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -161,8 +161,3 @@ t_ray   transform(t_ray r, t_matrix4 t)
     new.origin  = mult_matrix4_point(t, r.origin);
     return (new);
 }
-
-/*void    set_transform(t_shape *s)
-{
-    
-}*/
