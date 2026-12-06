@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 23:16:28 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/02 17:33:24 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:25:22 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,6 @@ t_matrix4 create_matrix4(float matrix[16])
     t_matrix4 new;
 
     ft_memcpy(new.matrix, matrix, 16 * sizeof(float));
-    new.x_size = 4;
-    new.y_size = 4;
     return (new);
 }
 
@@ -40,8 +38,6 @@ t_matrix4 identity_matrix4(void)
             new.matrix[i] = 1;
         i++;
     }
-    new.x_size = 4;
-    new.y_size = 4;
     return (new);
 }
 
@@ -50,8 +46,6 @@ t_matrix2 create_matrix2(float matrix[4])
     t_matrix2 new;
 
     ft_memcpy(new.matrix, matrix, 4 * sizeof(float));
-    new.x_size = 2;
-    new.y_size = 2;
     return (new);
 }
 
@@ -60,8 +54,6 @@ t_matrix3 create_matrix3(float matrix[9])
     t_matrix3 new;
 
     ft_memcpy(new.matrix, matrix, 9 * sizeof(float));
-    new.x_size = 3;
-    new.y_size = 3;
     return (new);
 }
 
@@ -70,66 +62,13 @@ bool if_eq_matrix4(t_matrix4 a, t_matrix4 b)
     int i;
     
     i = 0;
-    while (i < a.x_size)
+    while (i < 16)
     {
         if (fabsf(a.matrix[i] - b.matrix[i]) > EPSILON)
             return (1);
         i++;
     }
     return (0);
-}
-
-t_matrix4 mult_matrix4(t_matrix4 a, t_matrix4 b)
-{
-    t_matrix4 new;
-    int i;
-
-    i = 0;
-    while (i < 16)
-    {
-        new.matrix[i] =
-            a.matrix[(i / 4) * 4] * b.matrix[i % 4] +
-            a.matrix[(i / 4) * 4 + 1] * b.matrix[4 + i % 4] +
-            a.matrix[(i / 4) * 4 + 2] * b.matrix[8 + i % 4] +
-            a.matrix[(i / 4) * 4 + 3] * b.matrix[12 + i % 4];
-        i++;
-    }
-    return (new);
-}
-
-t_point mult_matrix4_point(t_matrix4 a, t_point b)
-{
-    t_point new;
-
-    new.x = a.matrix[0] * b.x
-        + a.matrix[1] * b.y
-        + a.matrix[2] * b.z
-        + a.matrix[3];
-    new.y = a.matrix[4] * b.x
-        + a.matrix[5] * b.y
-        + a.matrix[6] * b.z
-        + a.matrix[7];
-    new.z = a.matrix[8] * b.x
-        + a.matrix[9] * b.y
-        + a.matrix[10] * b.z
-        + a.matrix[11];
-    return (new);
-}
-
-t_vec3 mult_matrix4_vec3(t_matrix4 a, t_vec3 vec)
-{
-    t_vec3 new;
-
-    new.x = a.matrix[0] * vec.x
-        + a.matrix[1] * vec.y
-        + a.matrix[2] * vec.z;
-    new.y = a.matrix[4] * vec.x
-        + a.matrix[5] * vec.y
-        + a.matrix[6] * vec.z;
-    new.z = a.matrix[8] * vec.x
-        + a.matrix[9] * vec.y
-        + a.matrix[10] * vec.z;
-    return (new);
 }
 
 t_matrix4 transpose_matrix(t_matrix4 a)
@@ -232,8 +171,6 @@ t_matrix2	submatrix3(t_matrix3 a, int row, int col)
 	int			j;
 	int			k;
 
-	new.x_size = 2;
-	new.y_size = 2;
 	i = 0;
 	k = 0;
 	while (i < 3)
@@ -253,11 +190,7 @@ t_matrix2	submatrix3(t_matrix3 a, int row, int col)
 	return (new);
 }
 
-float	determinant2(t_matrix2 a)
-{
-	return (a.matrix[0] * a.matrix[3]
-		- a.matrix[1] * a.matrix[2]);
-}
+
 
 float	determinant3(t_matrix3 a)
 {
