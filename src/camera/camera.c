@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:09:31 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/02 17:38:34 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/05 15:14:02 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ t_cam new_camera(int h_size_new, int v_size_new, float new_angle)
     new.v_size = v_size_new;
     new.view_angle = new_angle;
     new.transformation = identity_matrix4();
+    new.inverse_transformation = inverse(new.transformation);
     new.half_view = tan(new.view_angle / 2);
     new.aspect = (float)new.h_size / (float)new.v_size;
     if (new.aspect >= 1)
