@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 20:33:54 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/02 17:49:01 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:41:22 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,16 +17,6 @@
 #include "math.h"
 #include "ft_stdlib.h"
 #include "minirt.h"
-
-t_point position(t_ray r, float t)
-{
-    t_vec3 new_v;
-    t_point new_p;
-
-    new_v = mul_vec3_scalar(r.direction, t);
-    new_p = add_point_vec3(r.origin, new_v);
-    return (new_p);
-}
 
 t_intersection    *hit(t_intersections *xs)
 {
@@ -42,10 +32,9 @@ t_intersection    *hit(t_intersections *xs)
     return (NULL);
 }
 
-bool    intersect_sphere(t_intersections *xs, t_sphere *sphere,
-            t_shape shape, t_ray ray)
+bool    intersect_sphere(t_intersections *xs, const t_sphere *sphere,
+            t_shape shape, const t_ray *ray)
 {
-    t_matrix4  inv;
     t_ray      local_ray;
     float      discr;
     float      a;
@@ -55,8 +44,7 @@ bool    intersect_sphere(t_intersections *xs, t_sphere *sphere,
     float      t2;
     t_vec3     sphere_to_ray;
 
-    inv = inverse(sphere->transform);
-    local_ray = transform(ray, inv);
+    local_ray = transform(*ray, sphere->inverse_transform);
     sphere_to_ray = sub_point(local_ray.origin, sphere->center);
     a = dot(local_ray.direction, local_ray.direction);
     b = 2.0f * dot(local_ray.direction, sphere_to_ray);
@@ -73,18 +61,18 @@ bool    intersect_sphere(t_intersections *xs, t_sphere *sphere,
     return (true);
 }
 
-bool	intersect_plane(t_intersections *xs, t_plane plane,
-		t_shape shape, t_ray ray)
+bool	intersect_plane(t_intersections *xs, const t_plane *plane,
+		t_shape shape, const t_ray *ray)
 {
 	t_vec3	origin_to_plane;
 	float	denom;
 	float	t;
 
-	denom = dot(plane.normal, ray.direction);
+	denom = dot(plane->normal, ray->direction);
 	if (fabs(denom) < EPSILON)
 		return (true);
-	origin_to_plane = sub_point(plane.position, ray.origin);
-	t = dot(origin_to_plane, plane.normal) / denom;
+	origin_to_plane = sub_point(plane->position, ray->origin);
+	t = dot(origin_to_plane, plane->normal) / denom;
 	if (!add_intersection(xs, t, shape))
 		return (false);
 	return (true);
@@ -120,11 +108,9 @@ bool    intersect_cylinder(t_intersections *xs, t_shape shape,
     return (true);
 }
 
-bool    intersect_triangle(t_intersections *xs, t_triangle triangle,
-            t_shape shape, t_ray ray)
+bool    intersect_triangle(t_intersections *xs, const t_triangle *triangle,
+            t_shape shape, const t_ray *ray)
 {
-    t_vec3  edge1;
-    t_vec3  edge2;
     t_vec3  h;
     t_vec3  s;
     t_vec3  q;
@@ -134,22 +120,20 @@ bool    intersect_triangle(t_intersections *xs, t_triangle triangle,
     float   v;
     float   t;
 
-    edge1 = sub_point(triangle.p2, triangle.p1);
-    edge2 = sub_point(triangle.p3, triangle.p1);
-    h = cross(ray.direction, edge2);
-    det = dot(edge1, h);
+    h = cross(ray->direction, triangle->edge2);
+    det = dot(triangle->edge1, h);
     if (fabs(det) < EPSILON)
         return (true);
     inv_det = 1.0f / det;
-    s = sub_point(ray.origin, triangle.p1);
+    s = sub_point(ray->origin, triangle->p1);
     u = inv_det * dot(s, h);
     if (u < 0.0f || u > 1.0f)
         return (true);
-    q = cross(s, edge1);
-    v = inv_det * dot(ray.direction, q);
+    q = cross(s, triangle->edge1);
+    v = inv_det * dot(ray->direction, q);
     if (v < 0.0f || u + v > 1.0f)
         return (true);
-    t = inv_det * dot(edge2, q);
+    t = inv_det * dot(triangle->edge2, q);
     if (!add_intersection(xs, t, shape))
         return (false);
     return (true);

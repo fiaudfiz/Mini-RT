@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 18:36:15 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/02 15:33:23 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/05 20:22:08 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,16 @@ typedef struct s_ray
     t_point origin;
     t_vec3 direction;
 } t_ray;
+
+static inline t_point position(t_ray r, float t)
+{
+    t_vec3 new_v;
+    t_point new_p;
+
+    new_v = mul_vec3_scalar(r.direction, t);
+    new_p = add_point_vec3(r.origin, new_v);
+    return (new_p);
+}
 
 t_point position(t_ray r, float t);
 t_intersection *intersection(t_shape s, t_ray r);
