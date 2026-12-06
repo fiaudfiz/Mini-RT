@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:31:12 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/05 20:35:23 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/06 20:39:15 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 #include "mlx.h"
 #include <stdlib.h>
 #include <string.h>
-#include "pool.h"
 
 
 static void destroy_scene(t_scene *scene)
@@ -37,11 +36,6 @@ void    destroy_minirt(t_minirt *minirt)
 {
     if (!minirt)
         return ;
-    if (minirt->pool)
-    {
-        pool_destroy(minirt->pool);
-        minirt->pool = NULL;
-    }
     destroy_scene(&minirt->world.scene);
     if (minirt->mlx && minirt->img)
         mlx_destroy_image(minirt->mlx, minirt->img);
@@ -446,24 +440,13 @@ int main(void)
 int main(void)
 {
     t_minirt minirt;
-    //t_pool  *pool;
-    //t_render_pool render;
 
-    //pool = pool_create(get_nb_threads(), 1);
-    //if (!pool)
-		//return (1);
     ft_memset(&minirt, 0, sizeof(t_minirt));
     if (!init_scene(&minirt))
         return (1);
     if (create_canva(&minirt))
         return (1);
-    //render_init(&render, &minirt);
-	//minirt.render = &render;
-	//minirt.pool = pool;
-    render(&minirt);//	render_frame(&render, pool);
-    //render_frame(&render, pool);
-    //mlx_put_image_to_window(minirt.mlx, minirt.win, minirt.img, 0, 0);
-    //pool_destroy(pool);
+    render(&minirt);
     mlx_hook(minirt.win, 2, 1L << 0, key_handler, &minirt);
     mlx_hook(minirt.win, 17, 0, close_handler, &minirt);
     mlx_hook(minirt.win, 12, 0, handle_expose, &minirt);

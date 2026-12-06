@@ -27,7 +27,6 @@ SRCS = src/core/main.c \
        src/render/transformation.c \
        src/tuple/tuple.c \
 	src/ray/normal.c \
-       src/core/pool.c \
        src/core/handler.c \
 
 OBJ_DIR = obj/
