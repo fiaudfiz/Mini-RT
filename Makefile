@@ -1,138 +1,122 @@
-MAKEFLAGS			+= --no-print-directory
 
-# ------------------ PROJECT NAME ----------------- #
-NAME				:= miniRT
-NAME_DEBUG			:= miniRT_debug
+NAME        := miniRT
+NAME_DEBUG  := miniRT_debug
 
-# ---------------------- MODE -------------------- #
-MODE				?= release
+CC          := cc
+MAKE        := make
+RM          := rm -f
+RMRF        := rm -rf
+MKDIR       := mkdir -p
 
-# ------------------- CONSTANTS ------------------- #
-CC					:= cc
-AS					:= as
-MKDIRP				:= mkdir -p
-RMF					:= rm -f
-RMRF				:= rm -rf
+MODE        ?= release
+PLATFORM    := $(shell uname -s)
 
-# ------------------- SHELL CMDS ------------------ #
-OS					:= $(shell uname)
-IS_CLANG			:= $(shell $(CC) -dM -E - </dev/null | grep -q '__clang__' && echo clang)
-IS_GCC				:= $(shell $(CC) -dM -E - </dev/null | grep -q '__GNUC__' && echo gcc)
+# Directories
+SRC_DIR     := src
+INC_DIR     := include
+OBJ_DIR     := obj/$(MODE)
 
-# ------------------- DIRECTORIES ----------------- #
-HDR					:= include
-SRC					:= src
-OBJ					:= obj
-DEP					:= dep
-ASM					:= asm
-LIB					:= src/lib
+LIB_DIR     := src/lib
+LIBFT_DIR   := $(LIB_DIR)/libft
+MLX_ROOT    := $(LIB_DIR)/minilibx
 
-LIBFT				:= libft
-LIBMLX				:= minilibx-linux
+LIBFT       := $(LIBFT_DIR)/libft.a
 
-# ------------------- LIBRARIES ------------------- #
-LFT					:= libft.a
-LMLX				:= libmlx.a
+# Sources
+SOURCES     := \
+	$(SRC_DIR)/core/main.c \
+	$(SRC_DIR)/core/canva.c \
+	$(SRC_DIR)/core/world.c \
+	$(SRC_DIR)/core/handler.c \
+	$(SRC_DIR)/camera/camera.c \
+	$(SRC_DIR)/color/color.c \
+	$(SRC_DIR)/light/light.c \
+	$(SRC_DIR)/matrix/matrix.c \
+	$(SRC_DIR)/parser/parser.c \
+	$(SRC_DIR)/ray/ray.c \
+	$(SRC_DIR)/ray/normal.c \
+	$(SRC_DIR)/render/render.c \
+	$(SRC_DIR)/render/transformation.c \
+	$(SRC_DIR)/tuple/tuple.c
 
-LIBFT_A				:= $(LIB)/$(LIBFT)/$(LFT)
-LIBMLX_A			:= $(LIB)/$(LIBMLX)/$(LMLX)
+OBJECTS     := $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SOURCES))
+DEPENDENCES := $(OBJECTS:.o=.d)
 
-# ------------------- COMPILER -------------------- #
-ifeq ($(IS_CLANG),clang)
-	COMPILER		:= clang
-else ifeq ($(IS_GCC),gcc)
-	COMPILER		:= gcc
+# Compiler flags
+CFLAGS      := -Wall -Wextra -Werror -std=gnu11
+CPPFLAGS    := -I$(INC_DIR) -I$(LIBFT_DIR)/include
+LDFLAGS     :=
+LDLIBS      := $(LIBFT)
+
+# Platform configuration
+ifeq ($(PLATFORM),Linux)
+	MLX_DIR    := $(MLX_ROOT)/minilibx-linux
+	MLX_LIB    := $(MLX_DIR)/libmlx.a
+	CPPFLAGS   += -I$(MLX_DIR)
+	LDLIBS     += $(MLX_LIB) -lXext -lX11 -lm -lz
+else ifeq ($(PLATFORM),Darwin)
+	MLX_DIR    := $(MLX_ROOT)/minilibx_macos_metal/minilibx_mms_20200219
+	MLX_LIB    := $(MLX_DIR)/libmlx.dylib
+	CPPFLAGS   += -I$(MLX_DIR)
+	LDLIBS     += $(MLX_LIB) -lz
+	LDFLAGS    += -Wl,-rpath,$(MLX_DIR)
+	LDLIBS     += -framework Cocoa -framework Metal -framework MetalKit -framework QuartzCore
 else
-	$(error Unsupported compiler. Use clang or gcc)
+	$(error Unsupported platform: $(PLATFORM))
 endif
 
-# --------------------- FLAGS --------------------- #
-CFLAGS				:= -Wall -Wextra -Werror \
-					   -Wno-error=incompatible-pointer-types \
-					   -std=gnu11
-
+# Build modes
 ifeq ($(MODE),debug)
-	CFLAGS			+= -O0 -g3 -fsanitize=address,undefined
-else ifeq ($(MODE),release)
-	CFLAGS			+= -O3 -g
+	CFLAGS += -O0 -g3 -fsanitize=address,undefined
+	LDFLAGS += -fsanitize=address,undefined
+	TARGET := $(NAME_DEBUG)
 else
-	$(error Invalid MODE: $(MODE))
+	CFLAGS += -O3 -g
+	TARGET := $(NAME)
 endif
 
-CPPFLAGS			:= -I$(HDR) -I$(LIB)/$(LIBFT)/include \
-					   -I$(LIB)/$(LIBMLX)
+# Preserve compiler intermediate files (.i and .s)
+CFLAGS += -save-temps=obj
 
-LDLIBS				:= $(LIBMLX_A) $(LIBFT_A) -lXext -lX11 -lm
+# Default target
+.PHONY: all build debug release clean fclean re
 
-# --------------------- SOURCES ------------------- #
-SOURCES				:= \
-	$(SRC)/core/main.c \
-	$(SRC)/core/canva.c \
-	$(SRC)/core/world.c \
-	$(SRC)/core/handler.c \
-	$(SRC)/camera/camera.c \
-	$(SRC)/color/color.c \
-	$(SRC)/light/light.c \
-	$(SRC)/matrix/matrix.c \
-	$(SRC)/parser/parser.c \
-	$(SRC)/ray/ray.c \
-	$(SRC)/ray/normal.c \
-	$(SRC)/render/render.c \
-	$(SRC)/render/transformation.c \
-	$(SRC)/tuple/tuple.c
+all: release
 
-# -------------------- OBJECTS -------------------- #
-OBJ_DIR				:= $(OBJ)/$(MODE)/
-OBJECTS				:= $(patsubst $(SRC)/%.c,$(OBJ_DIR)%.o,$(SOURCES))
-DEPENDENCES			:= $(OBJECTS:.o=.d)
-
-# ---------------------- RULES --------------------- #
-.PHONY: all debug build clean fclean re
-
-all:
-	$(MAKE) build MODE=release
+release:
+	$(MAKE) MODE=release build
 
 debug:
-	$(MAKE) build MODE=debug
-
-build: $(NAME)
-
-ifeq ($(MODE),debug)
-TARGET				:= $(NAME_DEBUG)
-else
-TARGET				:= $(NAME)
-endif
+	$(MAKE) MODE=debug build
 
 build: $(TARGET)
 
-$(TARGET): $(OBJECTS) $(LIBFT_A) $(LIBMLX_A)
-	$(CC) $(CFLAGS) $(OBJECTS) $(LDLIBS) -o $@
+# Compile MiniRT
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@$(MKDIR) $(dir $@)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -MF $(@:.o=.d) -c $< -o $@
 
-# ------------------- COMPILATION ------------------ #
-$(OBJ_DIR)%.o: $(SRC)/%.c
-	$(MKDIRP) $(dir $@)
-	$(CC) $(CPPFLAGS) $(CFLAGS) \
-		-save-temps=obj \
-		-MMD -MP -MF $(@:.o=.d) -MT $@ \
-		-c $< -o $@
+# Build Libft
+$(LIBFT):
+	$(MAKE) -C $(LIBFT_DIR)
 
-# ------------------- LIBRARIES -------------------- #
-$(LIBFT_A):
-	$(MAKE) -C $(LIB)/$(LIBFT)
+# Build MinilibX
+$(MLX_LIB):
+	$(MAKE) -C $(MLX_DIR)
 
-$(LIBMLX_A):
-	$(MAKE) -C $(LIB)/$(LIBMLX)
+# Link executable
+$(TARGET): $(OBJECTS) $(LIBFT) $(MLX_LIB)
+	$(CC) $(LDFLAGS) $(OBJECTS) $(LDLIBS) -o $@
 
-# ---------------------- CLEAN --------------------- #
+# Include dependencies
+-include $(DEPENDENCES)
+
 clean:
-	$(RMRF) $(OBJ)
-	$(MAKE) clean -C $(LIB)/$(LIBFT)
-	$(MAKE) clean -C $(LIB)/$(LIBMLX)
+	$(RMRF) obj
+	$(MAKE) -C $(LIBFT_DIR) clean
+	@if [ -f "$(MLX_DIR)/Makefile" ]; then $(MAKE) -C $(MLX_DIR) clean; fi
 
 fclean: clean
-	$(RMF) $(NAME) $(NAME_DEBUG)
-	$(MAKE) fclean -C $(LIB)/$(LIBFT)
+	$(RM) $(NAME) $(NAME_DEBUG)
 
 re: fclean all
-
--include $(DEPENDENCES)
