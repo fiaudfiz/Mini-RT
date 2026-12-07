@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 10:35:47 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/02 16:07:16 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:43:23 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 //light source -10 -10 -10
 
 t_comps prepare_computation(t_intersection *i, t_ray r,
-        t_world world)
+        const t_world *world)
 {
     t_comps comps;
 
