@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 15:25:24 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/05 18:22:28 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:54:49 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,8 @@ typedef struct s_triangle
     t_vec3     edge1;
     t_vec3     edge2;
     t_matrix4  transform;
+    t_matrix4   inverse_transform;
+    t_matrix4   transpose_inverse_transform;
 }   t_triangle;
 
 typedef struct s_scene
