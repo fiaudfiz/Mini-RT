@@ -35,7 +35,7 @@ typedef struct s_shape //tableau qui dit quel sphere a quel endroit
 
 typedef struct s_shape_pool //case du tableau pour un seul type ex sphere
 {
-    void        *data; //tableau de type de shape ex sphere
+    void        *data; //tableau de type de shape ex sphere.
     uint32_t    count; //combien de shape de ce type
     uint32_t    capacity; //capacity total of the tab 
 }   t_shape_pool;
