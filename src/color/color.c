@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 10:16:23 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/05 20:28:44 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:45:06 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "render.h"
 #include "minirt.h"
 
-t_color color_at(t_world world, t_ray ray)
+t_color color_at(const t_world *world, t_ray ray)
 {
     t_color         color;
     t_intersections xs;
@@ -28,7 +28,7 @@ t_color color_at(t_world world, t_ray ray)
     xs.data = NULL;
     xs.count = 0;
     xs.capacity = 0;
-    if (!intersect_world(&world, ray, &xs))
+    if (!intersect_world(world, ray, &xs, INFINITY))
     {
         free(xs.data);
         return (color);

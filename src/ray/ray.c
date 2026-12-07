@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 20:33:54 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/06 21:27:17 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:39:44 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,31 +32,29 @@ t_intersection    *hit(t_intersections *xs)
     return (NULL);
 }
 
-bool    intersect_sphere(t_intersections *xs, const t_sphere *sphere,
-            t_shape shape, const t_ray *ray)
+bool intersect_sphere(t_intersections *xs, const t_sphere *sphere,
+        t_shape shape, const t_ray *ray)
 {
-    t_ray      local_ray;
-    float      discr;
-    float      a;
-    float      b;
-    float      c;
-    float      t1;
-    float      t2;
-    t_vec3     sphere_to_ray;
+    t_ray   local_ray;
+    t_vec3  sphere_to_ray;
+    float   a;
+    float   h;
+    float   c;
+    float   discr;
+    float   sq;
 
     local_ray = transform(ray, &sphere->inverse_transform);
     sphere_to_ray = sub_point(local_ray.origin, sphere->center);
     a = dot(local_ray.direction, local_ray.direction);
-    b = 2.0f * dot(local_ray.direction, sphere_to_ray);
+    h = dot(local_ray.direction, sphere_to_ray);
     c = dot(sphere_to_ray, sphere_to_ray) - 1.0f;
-    discr = b * b - 4.0f * a * c;
+    discr = h * h - a * c;
     if (discr < 0.0f)
         return (true);
-    t1 = (-b - sqrtf(discr)) / (2.0f * a);
-    t2 = (-b + sqrtf(discr)) / (2.0f * a);
-    if (!add_intersection(xs, t1, shape))
+    sq = sqrtf(discr);
+    if (!add_intersection(xs, (-h - sq) / a, shape))
         return (false);
-    if (!add_intersection(xs, t2, shape))
+    if (!add_intersection(xs, (-h + sq) / a, shape))
         return (false);
     return (true);
 }

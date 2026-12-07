@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:11:05 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/02 17:45:28 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:48:53 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,42 +58,45 @@ t_color	lightning(t_material m, t_light l, t_point p,
 }
 
 
-t_color shade_hit(t_world w, t_comps comps)
+t_color shade_hit(const t_world *w, t_comps comps)
 {
     bool shadowed;
     shadowed = is_shadowed(w, comps.over_point);
-    return (lightning(w.scene.materials[comps.obj.material_id], w.light, comps.point, comps.eyev, comps.normal_v, shadowed));
+    return (lightning(w->scene.materials[comps.obj.material_id], w->light, comps.point, comps.eyev, comps.normal_v, shadowed));
 }
 
-bool    is_shadowed(t_world w, t_point p)
+bool	shadow_hit(t_intersections *xs, uint32_t from, float max_dist)
 {
-    t_vec3          v;
-    float           distance;
-    t_vec3          direction;
-    t_ray           ray;
-    t_intersections xs;
-    t_intersection  *h;
+	while (from < xs->count)
+	{
+		if (xs->data[from].t > 0.0f && xs->data[from].t < max_dist)
+			return (true);
+		from++;
+	}
+	return (false);
+}
 
-    v = sub_point(w.light.position, p);
-    distance = vec3_lenght(v);
-    direction = normalize_vec3(v);
-    ray.origin = p;
-    ray.direction = direction;
-    xs = (t_intersections){NULL, 0, 0};
-    if (!intersect_world(&w, ray, &xs))
-    {
-        free(xs.data);
-        return (false);
-    }
-    sort_intersections(&xs);
-    h = hit(&xs);
-    if (h && h->t < distance)
-    {
-        free(xs.data);
-        return (true);
-    }
-    free(xs.data);
-    return (false);
+bool	is_shadowed(const t_world *w, t_point p)
+{
+	t_vec3			v;
+	float			distance;
+	t_ray			ray;
+	t_intersections	xs;
+	bool			shadowed;
+
+	v = sub_point(w->light.position, p);
+	distance = vec3_lenght(v);
+	ray.origin = p;
+	ray.direction = normalize_vec3(v);
+	xs = (t_intersections){NULL, 0, 0};
+	if (!intersect_world(w, ray, &xs, distance))
+	{
+		free(xs.data);
+		return (false);
+	}
+	shadowed = shadow_hit(&xs, 0, distance);
+	free(xs.data);
+	return (shadowed);
 }
 
 t_vec3 reflect(t_vec3 in, t_vec3 normal)
