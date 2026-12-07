@@ -19,7 +19,9 @@ INC=-I.
 all: $(NAME)
 
 $(NAME): $(MODULE_OBJ) $(OBJ) $(C_OBJ)
-	swiftc $(OPTI) $(INC) -o $(NAME) -emit-library $(OBJ) $(C_OBJ) -lz
+	swiftc $(OPTI) $(INC) -o $(NAME) -emit-library \
+    -Xlinker -install_name -Xlinker @rpath/libmlx.dylib \
+    $(OBJ) $(C_OBJ) -lz
 
 
 
@@ -27,7 +29,7 @@ $(NAME): $(MODULE_OBJ) $(OBJ) $(C_OBJ)
 	swiftc $(OPTI) $(INC) -parse-as-library -c $< -o $@
 
 %.swiftmodule: %.swift
-	swiftc $(OPTI) $(INC) -parse-as-library -c $< -o $@ -emit-module -module-name $(patsubst %.swift,%,$<) -module-link-name $(patsubst %.swift,%,$<)
+	swiftc $(OPTI) $(INC) -parse-as-library -emit-module $< -module-name $(basename $<) -emit-module-path $@
 
 clean:
 	rm -f $(NAME) $(OBJ) $(MODULE_OBJ) $(C_OBJ) *.swiftdoc *~

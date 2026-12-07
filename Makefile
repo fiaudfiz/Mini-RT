@@ -58,7 +58,7 @@ else ifeq ($(PLATFORM),Darwin)
 	MLX_LIB    := $(MLX_DIR)/libmlx.dylib
 	CPPFLAGS   += -I$(MLX_DIR)
 	LDLIBS     += $(MLX_LIB) -lz
-	LDFLAGS    += -Wl,-rpath,$(MLX_DIR)
+	LDFLAGS += -Wl,-rpath,@executable_path/$(MLX_DIR)
 	LDLIBS     += -framework Cocoa -framework Metal -framework MetalKit -framework QuartzCore
 else
 	$(error Unsupported platform: $(PLATFORM))

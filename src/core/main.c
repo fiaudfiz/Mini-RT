@@ -42,7 +42,7 @@ void    destroy_minirt(t_minirt *minirt)
         mlx_destroy_window(minirt->mlx, minirt->win);
     if (minirt->mlx)
     {
-        mlx_destroy_display(minirt->mlx);
+        //mlx_destroy_display(minirt->mlx);
         free(minirt->mlx);
     }
 }
