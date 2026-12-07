@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:37:57 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/06 21:47:50 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:32:58 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,12 +30,11 @@ t_vec3 normal_at_sphere(t_sphere s, t_point p)
 
 t_vec3  normal_at_plane(t_plane pl, t_point p)
 {
-    t_matrix4   inv;
+    t_matrix4   inv = inverse(pl.transform);
+
     t_vec3      world_normal;
     t_matrix4   tr = transpose_matrix(inv);
-
     (void)p;
-    inv = inverse(pl.transform);
     world_normal = mult_matrix4_vec3(
             &tr, &pl.normal);
     return (normalize_vec3(world_normal));
@@ -43,13 +42,12 @@ t_vec3  normal_at_plane(t_plane pl, t_point p)
 
 t_vec3  normal_at_cylinder(t_cylinder s, t_point p)
 {
-    t_matrix4   inv;
+    t_matrix4   inv = inverse(s.transform);
     t_point     object_point;
     t_vec3      object_normal;
     t_vec3      world_normal;
     t_matrix4   tr = transpose_matrix(inv);
 
-    inv = inverse(s.transform);
     object_point = mult_matrix4_point(&inv, &p);
     object_normal.x = object_point.x;
     object_normal.y = 0.0f;
@@ -61,14 +59,13 @@ t_vec3  normal_at_cylinder(t_cylinder s, t_point p)
 
 t_vec3  normal_at_triangle(t_triangle s, t_point p)
 {
-    t_matrix4   inv;    
+    t_matrix4   inv = inverse(s.transform);    
     t_vec3      object_normal;
     t_vec3      world_normal;
     t_matrix4   wn = transpose_matrix(inv);
 
     (void)p;
     object_normal = cross(s.edge1, s.edge2);
-    inv = inverse(s.transform);
     world_normal = mult_matrix4_vec3(
             &wn, &object_normal);
     return (normalize_vec3(world_normal));
