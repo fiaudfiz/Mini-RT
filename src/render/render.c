@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 10:10:59 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/06 21:48:13 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:50:10 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,49 +16,50 @@
 #include <stdio.h>
 #include <time.h>
 
-bool	intersect_world(t_world *world, t_ray ray, t_intersections *xs)
+bool	intersect_world(const t_world *world, t_ray ray, t_intersections *xs,
+		float max_dist)
 {
 	t_shape		*shape;
-	t_sphere	*spheres;
-	t_plane		*planes;
-	t_triangle	*triangles;
 	uint32_t	i;
+	uint32_t	start;
 
 	i = 0;
 	while (i < world->scene.shape_count)
 	{
 		shape = &world->scene.shapes[i];
+		start = xs->count;
 		if (shape->type == SHAPE_SPHERE)
 		{
-			spheres = world->scene.pools[SHAPE_SPHERE].data;
-			if (!intersect_sphere(xs, &spheres[shape->index],
-					*shape, &ray))
+			if (!intersect_sphere(xs, &((t_sphere *)world->scene.pools
+						[SHAPE_SPHERE].data)[shape->index], *shape, &ray))
 				return (false);
 		}
 		else if (shape->type == SHAPE_PLANE)
 		{
-			planes = world->scene.pools[SHAPE_PLANE].data;
-			if (!intersect_plane(xs, &planes[shape->index],
-					*shape, &ray))
+			if (!intersect_plane(xs, &((t_plane *)world->scene.pools
+						[SHAPE_PLANE].data)[shape->index], *shape, &ray))
 				return (false);
 		}
-		/*else if (shape->type == SHAPE_CYLINDER)
+		else if (shape->type == SHAPE_TRIANGLE)
+		{
+			if (!intersect_triangle(xs, &((t_triangle *)world->scene.pools
+						[SHAPE_TRIANGLE].data)[shape->index], *shape, &ray))
+				return (false);
+		}
+        /*else if (shape->type == SHAPE_CYLINDER)
 		{
 			if (!intersect_cylinder(xs, *shape, ray))
 				return (false);
 		}*/
-		else if (shape->type == SHAPE_TRIANGLE)
-		{
-			triangles = world->scene.pools[SHAPE_TRIANGLE].data;
-			if (!intersect_triangle(xs, &triangles[shape->index], *shape, &ray))
-				return (false);
-		}
 		else
 			return (false);
+		if (max_dist < INFINITY && shadow_hit(xs, start, max_dist))
+			return (true);
 		i++;
 	}
 	return (true);
 }
+
 
 t_ray   ray_for_pixel(t_cam c, int px, int py)
 {
@@ -110,7 +111,7 @@ void    render(t_minirt *m)
                 printf("Direction: %f %f %f\n",
                 ray.direction.x, ray.direction.y, ray.direction.z);
             }
-            color = color_at(m->world, ray);
+            color = color_at(&m->world, ray);
             write_pixel(m, x, y, color);
             x++;
         }

@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:37:57 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/07 14:32:58 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:56:47 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,34 +15,34 @@
 #include "shape.h"
 #include "matrix.h"
 
-t_vec3 normal_at_sphere(t_sphere s, t_point p)
+t_vec3 normal_at_sphere(const t_sphere *s, t_point p)
 {
     t_point     object_point;
     t_vec3      object_normal;
     t_vec3      world_normal;
     
-    object_point = mult_matrix4_point(&s.inverse_transform, &p);
-    object_normal = sub_point(object_point, s.center);
+    object_point = mult_matrix4_point(&s->inverse_transform, &p);
+    object_normal = sub_point(object_point, s->center);
     world_normal = mult_matrix4_vec3(
-        &s.transpose_inverse_transform, &object_normal);
+        &s->transpose_inverse_transform, &object_normal);
     return (normalize_vec3(world_normal));
 }
 
-t_vec3  normal_at_plane(t_plane pl, t_point p)
+t_vec3  normal_at_plane(const t_plane *pl, t_point p)
 {
-    t_matrix4   inv = inverse(pl.transform);
+    t_matrix4   inv = inverse(pl->transform);
 
     t_vec3      world_normal;
     t_matrix4   tr = transpose_matrix(inv);
     (void)p;
     world_normal = mult_matrix4_vec3(
-            &tr, &pl.normal);
+            &tr, &pl->normal);
     return (normalize_vec3(world_normal));
 }
 
-t_vec3  normal_at_cylinder(t_cylinder s, t_point p)
+t_vec3  normal_at_cylinder(const t_cylinder *s, t_point p)
 {
-    t_matrix4   inv = inverse(s.transform);
+    t_matrix4   inv = inverse(s->transform);
     t_point     object_point;
     t_vec3      object_normal;
     t_vec3      world_normal;
@@ -57,21 +57,19 @@ t_vec3  normal_at_cylinder(t_cylinder s, t_point p)
     return (normalize_vec3(world_normal));
 }
 
-t_vec3  normal_at_triangle(t_triangle s, t_point p)
+t_vec3  normal_at_triangle(const t_triangle *s, t_point p)
 {
-    t_matrix4   inv = inverse(s.transform);    
     t_vec3      object_normal;
     t_vec3      world_normal;
-    t_matrix4   wn = transpose_matrix(inv);
 
     (void)p;
-    object_normal = cross(s.edge1, s.edge2);
+    object_normal = cross(s->edge1, s->edge2);
     world_normal = mult_matrix4_vec3(
-            &wn, &object_normal);
+            &s->transpose_inverse_transform, &object_normal);
     return (normalize_vec3(world_normal));
 }
 
-t_vec3  normal_at(t_world world, t_shape shape, t_point p)
+t_vec3  normal_at(const t_world *world, t_shape shape, t_point p)
 {
     t_sphere    *spheres;
     t_plane     *planes;
@@ -81,17 +79,17 @@ t_vec3  normal_at(t_world world, t_shape shape, t_point p)
     switch (shape.type)
     {
         case SHAPE_SPHERE:
-            spheres = world.scene.pools[SHAPE_SPHERE].data;
-            return (normal_at_sphere(spheres[shape.index], p));
+            spheres = world->scene.pools[SHAPE_SPHERE].data;
+            return (normal_at_sphere(&spheres[shape.index], p));
         case SHAPE_PLANE:
-            planes = world.scene.pools[SHAPE_PLANE].data;
-            return (normal_at_plane(planes[shape.index], p));
+            planes = world->scene.pools[SHAPE_PLANE].data;
+            return (normal_at_plane(&planes[shape.index], p));
         case SHAPE_CYLINDER:
-            cylinders = world.scene.pools[SHAPE_CYLINDER].data;
-            return (normal_at_cylinder(cylinders[shape.index], p));
+            cylinders = world->scene.pools[SHAPE_CYLINDER].data;
+            return (normal_at_cylinder(&cylinders[shape.index], p));
         case SHAPE_TRIANGLE:
-            triangles = world.scene.pools[SHAPE_TRIANGLE].data;
-            return (normal_at_triangle(triangles[shape.index], p));
+            triangles = world->scene.pools[SHAPE_TRIANGLE].data;
+            return (normal_at_triangle(&triangles[shape.index], p));
         default:
             return ((t_vec3){0.0f, 0.0f, 0.0f});
     }

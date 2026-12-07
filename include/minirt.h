@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 12:39:58 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/06 20:38:06 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:48:21 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,15 +89,14 @@ static inline bool    equal(float a, float b)
 
 
 t_comps  prepare_computation(t_intersection *i, t_ray r,
-            t_world world);
-bool    intersect_world(t_world *world, t_ray r, t_intersections *xs);
-t_color shade_hit(t_world w, t_comps comps);
-bool    is_shadowed(t_world w, t_point p);
+            const t_world *world);
+bool	intersect_world(const t_world *world, t_ray ray, t_intersections *xs,
+		float max_dist);
+t_color shade_hit(const t_world *w, t_comps comps);
+bool    is_shadowed(const t_world *w, t_point p);
 int	create_canva(t_minirt *minirt);
-t_vec3 normal_at(t_world world, t_shape shape, t_point p);
-t_vec3 normal_at_sphere(t_sphere s, t_point p);
-t_color color_at(t_world w, t_ray r);
-bool    intersect_world(t_world *world, t_ray ray, t_intersections *xs);
+t_vec3 normal_at(const t_world *world, t_shape shape, t_point p);
+t_color color_at(const t_world *w, t_ray r);
 void    render(t_minirt *m);
 t_ray   ray_for_pixel(t_cam c, int px, int py);
 t_cam new_camera(int h_size_new, int v_size_new, float new_angle);
@@ -107,5 +106,6 @@ int	close_handler(void *param);
 int	handle_expose(void *param);
 void    destroy_minirt(t_minirt *minirt);
 bool    equal(float a, float b);
+bool	shadow_hit(t_intersections *xs, uint32_t from, float max_dist);
 
 #endif
