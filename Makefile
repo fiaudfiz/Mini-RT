@@ -36,8 +36,7 @@ SOURCES     := \
 	$(SRC_DIR)/ray/ray.c \
 	$(SRC_DIR)/ray/normal.c \
 	$(SRC_DIR)/render/render.c \
-	$(SRC_DIR)/render/transformation.c \
-	$(SRC_DIR)/tuple/tuple.c
+	$(SRC_DIR)/render/transformation.c
 
 OBJECTS     := $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SOURCES))
 DEPENDENCES := $(OBJECTS:.o=.d)
