@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:24:48 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/07 16:55:17 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:31:27 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,11 +46,15 @@ void    destroy_minirt(t_minirt *minirt)
         free(minirt->mlx);
     }
 }
-
 static void init_camera(t_cam *camera)
 {
-    *camera = new_camera(WIN_WIDTH, WIN_HEIGHT, 1.0472f);
-    camera->position = (t_point){0.0f, 1.0f, 10.0f};
+    *camera = new_camera(
+        WIN_WIDTH,
+        WIN_HEIGHT,
+        1.0472f,
+        (t_point){10, 0, 0},
+(t_vec3){-1, 0, 0}
+    );
     camera->color = (t_color){1.0f, 1.0f, 1.0f};
 }
 

@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 10:10:59 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/07 16:50:10 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:33:01 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ bool	intersect_world(const t_world *world, t_ray ray, t_intersections *xs,
 }
 
 
-t_ray   ray_for_pixel(t_cam c, int px, int py)
+t_ray ray_for_pixel(t_cam c, int px, int py)
 {
     float       world_x;
     float       world_y;
@@ -78,11 +78,13 @@ t_ray   ray_for_pixel(t_cam c, int px, int py)
     pixel.y = world_y;
     pixel.z = -1.0f;
     pixel = mult_matrix4_point(&c.inverse_transformation, &pixel);
-    pixel.x += c.position.x;
-    pixel.y += c.position.y;
-    pixel.z += c.position.z;
     new.origin = c.position;
     new.direction = normalize_vec3(sub_point(pixel, new.origin));
+    if (px == WIN_WIDTH / 2 && py == WIN_HEIGHT / 2)
+    printf("CENTER: %f %f %f\n",
+        new.direction.x,
+        new.direction.y,
+        new.direction.z);
     return (new);
 }
 
