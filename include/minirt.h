@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 12:39:58 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/09 09:31:19 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:38:50 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,55 +36,55 @@ typedef struct s_ambiant
 
 typedef struct  s_pixel
 {
+    t_color color;
     int x;
     int y;
-    t_color color;
 } t_pixel;
 
 typedef struct s_canva
 {
+    t_pixel **tab_of_pixel;
     int width;
     int height;
-    t_pixel **tab_of_pixel;
 } t_canva;
 
 typedef struct s_world
 {
-    t_light light; //tavleau si plusieurs lumieres
-    t_scene scene;
-    t_canva canva;
-    int     total_shapes;
-    t_ambiant   ambiant;
+    t_scene scene; //168
+    t_canva canva; //16
+    t_light light; //tavleau si plusieurs lumieres 28
+    t_ambiant   ambiant; //16
+    int     total_shapes; //4
 } t_world;
 
 typedef struct  s_cam
 {
-    t_point position;
-    t_matrix4 transformation;
-    t_matrix4 inverse_transformation;
-    t_color color;
-    t_vec3  direction;
-    int h_size;
-    int v_size;
-    float view_angle;
-    float   half_view;
-    int     aspect;
-    float   half_width;
-    float   half_height;
-    float   pixel_size;
+    t_matrix4 transformation; //64
+    t_matrix4 inverse_transformation; //64
+    t_point position; //12
+    t_color color; //12
+    t_vec3  direction; //12
+    int h_size; //4
+    int v_size; //4
+    int     aspect; //4 
+    float view_angle; //4
+    float   half_view; //4
+    float   half_width; //4
+    float   half_height; //4
+    float   pixel_size; //4
 } t_cam;
 
 typedef struct s_minirt
 {
-    t_cam   camera;
-    t_world world;
-    void    *mlx;
-    void    *win;
-    void    *img;
-    char    *addr;
-    int     bits_per_pixel;
-    int     line_lenght;
-    int     endian;
+    t_world world; //232
+    t_cam   camera; //196
+    void    *mlx; //8
+    void    *win; //8
+    void    *img; //8
+    char    *addr; //8
+    int     bits_per_pixel; //4
+    int     line_lenght; //4 
+    int     endian; //4
 } t_minirt;
 
 
@@ -95,25 +95,51 @@ static inline bool    equal(float a, float b)
     return (false);
 }
 
-
-t_comps  prepare_computation(t_intersection *i, t_ray r,
-            const t_world *world);
-bool	intersect_world(const t_world *world, t_ray ray, t_intersections *xs,
-		float max_dist);
-t_color shade_hit(const t_world *w, t_comps comps);
-bool    is_shadowed(const t_world *w, t_point p);
-int	create_canva(t_minirt *minirt);
-t_vec3 normal_at(const t_world *world, t_shape shape, t_point p);
-t_color color_at(const t_world *w, t_ray r);
-void    render(t_minirt *m);
-t_ray   ray_for_pixel(t_cam c, int px, int py);
-t_cam new_camera(int h_size_new,int v_size_new,float new_angle,t_point position,t_vec3 direction);
+/* ===================== RENDU (pipeline principal) ===================== */
+void	render(t_minirt *m);
+t_ray	ray_for_pixel(t_cam c, int px, int py);
+t_color	color_at(const t_world *w, t_ray r);
+t_comps	prepare_computation(t_intersection *i, t_ray r, const t_world *world);
+t_color	shade_hit(const t_world *w, t_comps comps);
 void	write_pixel(t_minirt *m, int x, int y, t_color color);
-int	key_handler(int key, void *param);
-int	close_handler(void *param);
-int	handle_expose(void *param);
-void    destroy_minirt(t_minirt *minirt);
-bool    equal(float a, float b);
-bool	shadow_hit(t_intersections *xs, uint32_t from, float max_dist);
+
+/* ===================== CAMERA ===================== */
+t_cam	new_camera(int h_size_new, int v_size_new, float new_angle,
+			t_point position, t_vec3 direction);
+
+/* ===================== INTERSECTIONS : rayon principal ===================== */
+bool	closest_hit(const t_world *w, const t_ray *r, t_intersection *out);
+void	closest_sphere(const t_world *w, const t_ray *ray,
+			t_intersection *best);
+void	closest_pool(const t_world *w, t_shape_type type,
+			const t_ray *r, t_intersection *best);
+
+/* ===================== INTERSECTIONS : tests par forme ===================== */
+float	sphere_hit_t(const t_sphere *s, const t_ray *ray);
+float	plane_hit_t(const t_plane *p, const t_ray *r);
+float	triangle_hit_t(const t_triangle *tr, const t_ray *r);
+float	cylinder_hit_t(const t_cylinder *c, const t_ray *r);
+
+/* ===================== OMBRES ===================== */
+bool	is_shadowed(const t_world *w, t_point p);
+bool	sphere_blocks(const t_world *w, const t_ray *ray, float dist);
+bool	blocked_pool(const t_world *w, t_shape_type type,
+			const t_ray *r, float dist);
+
+/* ===================== BOITES ENGLOBANTES ===================== */
+bool	hit_box(const t_aabb *b, const t_ray *ray, float max_t);
+t_aabb	shape_box(const t_scene *s, t_shape_type type, uint32_t i);
+void	build_boxes(t_scene *s);
+
+/* ===================== FORMES / CACHE ===================== */
+void	sphere_update_cache(t_sphere *s);
+t_vec3	normal_at(const t_world *world, t_shape shape, t_point p);
+
+/* ===================== FENETRE / EVENEMENTS (MiniLibX) ===================== */
+int		create_canva(t_minirt *minirt);
+int		key_handler(int key, void *param);
+int		close_handler(void *param);
+int		handle_expose(void *param);
+void	destroy_minirt(t_minirt *minirt);
 
 #endif
