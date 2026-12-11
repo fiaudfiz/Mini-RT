@@ -24,7 +24,7 @@ LIBFT       := $(LIBFT_DIR)/libft.a
 
 # Sources
 SOURCES     := \
-	$(SRC_DIR)/core/main.c \
+	$(SRC_DIR)/core/main3.c \
 	$(SRC_DIR)/core/canva.c \
 	$(SRC_DIR)/core/world.c \
 	$(SRC_DIR)/core/handler.c \
@@ -36,13 +36,21 @@ SOURCES     := \
 	$(SRC_DIR)/ray/ray.c \
 	$(SRC_DIR)/ray/normal.c \
 	$(SRC_DIR)/render/render.c \
-	$(SRC_DIR)/render/transformation.c
+	$(SRC_DIR)/render/transformation.c \
+	$(SRC_DIR)/ray/sphere_cache.c \
+	$(SRC_DIR)/ray/shape_hit.c \
+	$(SRC_DIR)/ray/closest.c \
+	$(SRC_DIR)/render/shape_box.c \
+	$(SRC_DIR)/light/shadow.c \
+	$(SRC_DIR)/matrix/create_matrix.c \
+	$(SRC_DIR)/matrix/matrix_operations.c
+
 
 OBJECTS     := $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SOURCES))
 DEPENDENCES := $(OBJECTS:.o=.d)
 
 # Compiler flags
-CFLAGS      := -Wall -Wextra -Werror -std=gnu11
+CFLAGS      := -Wall -Wextra -Werror -std=gnu11 -march=native -fno-math-errno -fno-trapping-math -ffp-contract=fast
 CPPFLAGS    := -I$(INC_DIR) -I$(LIBFT_DIR)/include
 LDFLAGS     :=
 LDLIBS      := $(LIBFT)
@@ -66,8 +74,8 @@ endif
 
 # Build modes
 ifeq ($(MODE),debug)
-	CFLAGS += -O0 -g3 -fsanitize=address,undefined
-	LDFLAGS += -fsanitize=address,undefined
+	CFLAGS += -O0 -g3 -g -fno-omit-frame-pointer
+#	LDFLAGS += -fsanitize=address,undefined
 	TARGET := $(NAME_DEBUG)
 else
 	CFLAGS += -O3 -g
