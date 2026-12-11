@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:29:32 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/07 17:23:08 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:53:04 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -184,17 +184,25 @@ static inline int	color_to_int(float color)
 	return ((int)(color * 255.0f));
 }
 
+/* ===================== POINTS ===================== */
+
 t_point add_point (t_point a, t_point b);
 t_vec3 sub_point (t_point a, t_point b);
 t_point mul_point_by_nb ( t_point a, int b);
 t_point div_point_by_nb (t_point a, int b);
 t_point add_point_vec3(t_point p, t_vec3 v);
+
+/* ===================== VECTOR ===================== */
+
 float vec3_lenght(t_vec3 a);
 t_vec3  normalize_vec3 (t_vec3 a);
 float dot(t_vec3 a, t_vec3 b);
 t_vec3  cross(t_vec3 a, t_vec3 b);
 t_vec3 mul_vec3_scalar(t_vec3 v, float t);
 t_vec3 sub_vec3( t_vec3 a, t_vec3 b);
+
+/* ===================== COLOR  ===================== */
+
 t_color create_color(float r, float g, float b);
 t_color mult_color_scalar(t_color c, float t);
 t_color mult_color(t_color a, t_color b);
