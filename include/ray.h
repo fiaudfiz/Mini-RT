@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 18:36:15 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/05 20:22:08 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:46:26 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,11 +47,6 @@ static inline t_point position(t_ray r, float t)
     return (new_p);
 }
 
-t_point position(t_ray r, float t);
-t_intersection *intersection(t_shape s, t_ray r);
-bool    add_intersection(t_intersections *xs, float t, t_shape shape);
-void    sort_intersections(t_intersections *xs);
-t_intersection *hit(t_intersections *xs);
-void    sort_intersections(t_intersections *xs);
+t_point         position(t_ray r, float t);
 
 #endif
