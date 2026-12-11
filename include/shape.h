@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 15:25:24 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/07 16:54:49 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:40:39 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,51 +53,67 @@ typedef struct s_material
 
 typedef struct s_sphere
 {
+    t_point     world_center;
+    float       r2;
+    bool        uniform;
+    uint32_t    material_id;
     t_vec3      position;
-    double      radius;
+    float      radius;
     t_vec3      normal;
     t_point     center;
-    t_matrix4    transform;
+    t_matrix4   transform;
     t_matrix4   inverse_transform;
     t_matrix4   transpose_inverse_transform;
 }   t_sphere;
 
 typedef struct s_plane
 {
+    t_matrix4    transform;
     t_point      position;
     t_vec3      normal;
-    t_matrix4    transform;
+    uint32_t    material_id;
 }   t_plane;
 
 typedef struct s_cylinder
 {
+    t_matrix4    transform;
     t_vec3      position;
     t_vec3      axis;
     t_vec3      normal;
-    double      radius;
-    double      height;
-    t_matrix4    transform;
+    uint32_t    material_id;
+    float      radius;
+    float      height;
 }   t_cylinder;
 
 typedef struct s_triangle
 {
+    t_matrix4  transform;
+    t_matrix4   inverse_transform;
+    t_matrix4   transpose_inverse_transform;
     t_point     p1;
     t_point     p2;
     t_point     p3;
     t_vec3     edge1;
     t_vec3     edge2;
-    t_matrix4  transform;
-    t_matrix4   inverse_transform;
-    t_matrix4   transpose_inverse_transform;
+    uint32_t    material_id;
 }   t_triangle;
+
+typedef struct s_aabb
+{
+    t_point min;
+    t_point max;
+}   t_aabb;
 
 typedef struct s_scene
 {
     t_shape_pool    pools[SHAPE_TYPE_COUNT]; //tableau de type de shape
     t_shape         *shapes; //tableau de shape pour recuperer l'index
+    t_material     *materials; //tableau de materials avec un id
+    t_aabb          big_boite;
+    t_aabb          tri_box;
+    t_aabb          cyl_box;
     uint32_t        shape_count; //nombre total de shape
     uint32_t        shape_capacity; //????
-    t_material     *materials; //tableau de materials avec un id
     uint32_t        material_count; //nombre total de material differents
 }   t_scene;
 
