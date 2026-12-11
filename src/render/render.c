@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 10:10:59 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/08 17:33:01 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:11:46 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,51 +15,6 @@
 #include "mlx.h"
 #include <stdio.h>
 #include <time.h>
-
-bool	intersect_world(const t_world *world, t_ray ray, t_intersections *xs,
-		float max_dist)
-{
-	t_shape		*shape;
-	uint32_t	i;
-	uint32_t	start;
-
-	i = 0;
-	while (i < world->scene.shape_count)
-	{
-		shape = &world->scene.shapes[i];
-		start = xs->count;
-		if (shape->type == SHAPE_SPHERE)
-		{
-			if (!intersect_sphere(xs, &((t_sphere *)world->scene.pools
-						[SHAPE_SPHERE].data)[shape->index], *shape, &ray))
-				return (false);
-		}
-		else if (shape->type == SHAPE_PLANE)
-		{
-			if (!intersect_plane(xs, &((t_plane *)world->scene.pools
-						[SHAPE_PLANE].data)[shape->index], *shape, &ray))
-				return (false);
-		}
-		else if (shape->type == SHAPE_TRIANGLE)
-		{
-			if (!intersect_triangle(xs, &((t_triangle *)world->scene.pools
-						[SHAPE_TRIANGLE].data)[shape->index], *shape, &ray))
-				return (false);
-		}
-        /*else if (shape->type == SHAPE_CYLINDER)
-		{
-			if (!intersect_cylinder(xs, *shape, ray))
-				return (false);
-		}*/
-		else
-			return (false);
-		if (max_dist < INFINITY && shadow_hit(xs, start, max_dist))
-			return (true);
-		i++;
-	}
-	return (true);
-}
-
 
 t_ray ray_for_pixel(t_cam c, int px, int py)
 {
