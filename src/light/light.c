@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:11:05 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/07 16:48:53 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/10 23:16:32 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,96 +14,66 @@
 #include "render.h"
 #include "minirt.h"
 #include <math.h>
-#include <stdlib.h>
 
-
-t_color	lightning(t_material m, t_light l, t_point p,
-		t_vec3 eyev, t_vec3 normal_v, bool shadowed)
+static t_color	ambient_term(const t_world *w, const t_material *m)
 {
-	t_color	diffuse;
-	t_color	specular;
-	t_color	ambiant;
-	t_color	effective_color;
-	t_vec3	lightv;
+	t_color	a;
+
+	a = mult_color(m->color, w->ambiant.color);
+	return (mult_color_scalar(a, m->ambiant * w->ambiant.ratio));
+}
+
+static t_color	diffuse_term(const t_world *w, const t_material *m, float dn)
+{
+	t_color	light_color;
+	t_color	effective;
+
+	light_color = mult_color_scalar(w->light.intensity,
+			w->light.brightness_ratio);
+	effective = mult_color(m->color, light_color);
+	return (mult_color_scalar(mult_color_scalar(effective, m->diffuse), dn));
+}
+
+static t_color	specular_term(const t_world *w, const t_comps *c,
+		const t_material *m, t_vec3 lightv)
+{
+	t_color	light_color;
 	t_vec3	reflectv;
-	float	dot_normal;
 	float	reflect_dot_eye;
-	float	factor;
 
-	effective_color = mult_color(m.color, l.intensity);
-	lightv = normalize_vec3(sub_point(l.position, p));
-	ambiant = mult_color_scalar(effective_color, m.ambiant);
-	diffuse = create_color(0, 0, 0);
-	specular = create_color(0, 0, 0);
-	if (!shadowed)
-	{
-		dot_normal = dot(lightv, normal_v);
-		if (dot_normal > 0)
-		{
-			diffuse = mult_color_scalar(
-					mult_color_scalar(effective_color, m.diffuse),
-					dot_normal);
-			reflectv = reflect(mul_vec3_scalar(lightv, -1), normal_v);
-			reflect_dot_eye = dot(reflectv, eyev);
-			if (reflect_dot_eye > 0)
-			{
-				factor = pow(reflect_dot_eye, m.shininess);
-				specular = mult_color_scalar(
-						mult_color_scalar(l.intensity, m.specular),
-						factor);
-			}
-		}
-	}
-	return (add_color(add_color(ambiant, diffuse), specular));
+	reflectv = reflect(mul_vec3_scalar(lightv, -1), c->normal_v);
+	reflect_dot_eye = dot(reflectv, c->eyev);
+	if (reflect_dot_eye <= 0)
+		return (create_color(0, 0, 0));
+	light_color = mult_color_scalar(w->light.intensity,
+			w->light.brightness_ratio);
+	return (mult_color_scalar(mult_color_scalar(light_color, m->specular),
+			pow(reflect_dot_eye, m->shininess)));
 }
 
-
-t_color shade_hit(const t_world *w, t_comps comps)
+t_color	lightning(const t_world *w, const t_comps *c, bool shadowed)
 {
-    bool shadowed;
-    shadowed = is_shadowed(w, comps.over_point);
-    return (lightning(w->scene.materials[comps.obj.material_id], w->light, comps.point, comps.eyev, comps.normal_v, shadowed));
+	const t_material	*m;
+	t_vec3				lightv;
+	float				dot_normal;
+	t_color				res;
+
+	m = &w->scene.materials[c->obj.material_id];
+	res = ambient_term(w, m);
+	if (shadowed)
+		return (res);
+	lightv = normalize_vec3(sub_point(w->light.position, c->point));
+	dot_normal = dot(lightv, c->normal_v);
+	if (dot_normal <= 0)
+		return (res);
+	res = add_color(res, diffuse_term(w, m, dot_normal));
+	return (add_color(res, specular_term(w, c, m, lightv)));
 }
 
-bool	shadow_hit(t_intersections *xs, uint32_t from, float max_dist)
+t_color	shade_hit(const t_world *w, t_comps comps)
 {
-	while (from < xs->count)
-	{
-		if (xs->data[from].t > 0.0f && xs->data[from].t < max_dist)
-			return (true);
-		from++;
-	}
-	return (false);
-}
+	bool	shadowed;
 
-bool	is_shadowed(const t_world *w, t_point p)
-{
-	t_vec3			v;
-	float			distance;
-	t_ray			ray;
-	t_intersections	xs;
-	bool			shadowed;
-
-	v = sub_point(w->light.position, p);
-	distance = vec3_lenght(v);
-	ray.origin = p;
-	ray.direction = normalize_vec3(v);
-	xs = (t_intersections){NULL, 0, 0};
-	if (!intersect_world(w, ray, &xs, distance))
-	{
-		free(xs.data);
-		return (false);
-	}
-	shadowed = shadow_hit(&xs, 0, distance);
-	free(xs.data);
-	return (shadowed);
-}
-
-t_vec3 reflect(t_vec3 in, t_vec3 normal)
-{
-    t_vec3 result;
-
-    result = sub_vec3(in,
-            mul_vec3_scalar(normal, 2.0f * dot(in, normal)));
-    return (result);
+	shadowed = is_shadowed(w, comps.over_point);
+	return (lightning(w, &comps, shadowed));
 }
