@@ -6,20 +6,12 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 10:35:47 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/07 16:43:23 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:55:06 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 #include "render.h"
-
-/*t_world create_world()
-{
-    t_world new;
-    return (new);
-}*/
-
-//light source -10 -10 -10
 
 t_comps prepare_computation(t_intersection *i, t_ray r,
         const t_world *world)
@@ -43,3 +35,30 @@ t_comps prepare_computation(t_intersection *i, t_ray r,
     return (comps);
 }
 
+bool	hit_box(const t_aabb *b, const t_ray *ray, float max_t)
+{
+	float	t0;
+	float	t1;
+	float	inv;
+	float	a;
+	float	c;
+
+	t0 = EPSILON;
+	t1 = max_t;
+	inv = 1.0f / ray->direction.x;
+	a = (b->min.x - ray->origin.x) * inv;
+	c = (b->max.x - ray->origin.x) * inv;
+	t0 = fmaxf(t0, fminf(a, c));
+	t1 = fminf(t1, fmaxf(a, c));
+	inv = 1.0f / ray->direction.y;
+	a = (b->min.y - ray->origin.y) * inv;
+	c = (b->max.y - ray->origin.y) * inv;
+	t0 = fmaxf(t0, fminf(a, c));
+	t1 = fminf(t1, fmaxf(a, c));
+	inv = 1.0f / ray->direction.z;
+	a = (b->min.z - ray->origin.z) * inv;
+	c = (b->max.z - ray->origin.z) * inv;
+	t0 = fmaxf(t0, fminf(a, c));
+	t1 = fminf(t1, fmaxf(a, c));
+	return (t0 <= t1);
+}
