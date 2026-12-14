@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 23:14:45 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/10 23:15:04 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:38:03 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ bool	sphere_blocks(const t_world *w, const t_ray *ray, float dist)
 	uint32_t		n;
 	float			t;
 
-	if (!hit_box(&w->scene.big_boite, ray, dist))
+	if (!hit_box(&w->scene.sp_box, ray, dist))
 		return (false);
 	sp = w->scene.pools[SHAPE_SPHERE].data;
 	n = w->scene.pools[SHAPE_SPHERE].count;

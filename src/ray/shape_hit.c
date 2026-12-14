@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 22:08:15 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/10 22:30:00 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:07:40 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "minirt.h"
 #include <math.h>
 
-static float	sphere_hit_slow(const t_sphere *s, const t_ray *ray)
+float	sphere_hit_slow(const t_sphere *s, const t_ray *ray)
 {
 	t_ray	l;
 	t_vec3	oc;
@@ -28,7 +28,7 @@ static float	sphere_hit_slow(const t_sphere *s, const t_ray *ray)
 	a = dot(l.direction, l.direction);
 	h = dot(l.direction, oc);
 	disc = h * h - a * (dot(oc, oc) - s->radius * s->radius);
-	if (disc < 0.0f)
+	if (__builtin_expect(disc < 0.0f, 0))
 		return (-1.0f);
 	disc = sqrtf(disc);
 	if ((-h - disc) / a > EPSILON)
@@ -38,34 +38,13 @@ static float	sphere_hit_slow(const t_sphere *s, const t_ray *ray)
 	return (-1.0f);
 }
 
-float	sphere_hit_t(const t_sphere *s, const t_ray *ray)
-{
-	t_vec3	oc;
-	float	h;
-	float	disc;
-
-	if (!s->uniform)
-		return (sphere_hit_slow(s, ray));
-	oc = sub_point(ray->origin, s->world_center);
-	h = dot(oc, ray->direction);
-	disc = h * h - (dot(oc, oc) - s->r2);
-	if (disc < 0.0f)
-		return (-1.0f);
-	disc = sqrtf(disc);
-	if (-h - disc > EPSILON)
-		return (-h - disc);
-	if (-h + disc > EPSILON)
-		return (-h + disc);
-	return (-1.0f);
-}
-
 float	plane_hit_t(const t_plane *p, const t_ray *r)
 {
 	float	denom;
 	float	t;
 
 	denom = dot(p->normal, r->direction);
-	if (fabsf(denom) < EPSILON)
+	if (__builtin_expect(fabsf(denom) < EPSILON, 0))
 		return (-1.0f);
 	t = dot(sub_point(p->position, r->origin), p->normal) / denom;
 	if (t > EPSILON)
@@ -84,7 +63,7 @@ float	triangle_hit_t(const t_triangle *tr, const t_ray *r)
 
 	h = cross(r->direction, tr->edge2);
 	det = dot(tr->edge1, h);
-	if (fabsf(det) < EPSILON)
+	if (__builtin_expect(fabsf(det) < EPSILON, 0))
 		return (-1.0f);
 	s = sub_point(r->origin, tr->p1);
 	u = dot(s, h) / det;
@@ -128,7 +107,7 @@ static float	cap_t(const t_cylinder *c, t_vec3 oc, const t_ray *r, float s)
 	float	p2;
 
 	da = dot(r->direction, c->axis);
-	if (fabsf(da) < EPSILON)
+	if (__builtin_expect(fabsf(da) < EPSILON,0))
 		return (-1.0f);
 	t = (s * c->height * 0.5f - dot(oc, c->axis)) / da;
 	if (t <= EPSILON)

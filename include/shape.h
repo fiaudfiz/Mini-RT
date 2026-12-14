@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 15:25:24 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/11 11:40:39 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:37:22 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,7 @@ typedef struct s_scene
     t_shape_pool    pools[SHAPE_TYPE_COUNT]; //tableau de type de shape
     t_shape         *shapes; //tableau de shape pour recuperer l'index
     t_material     *materials; //tableau de materials avec un id
-    t_aabb          big_boite;
+    t_aabb          sp_box;
     t_aabb          tri_box;
     t_aabb          cyl_box;
     uint32_t        shape_count; //nombre total de shape

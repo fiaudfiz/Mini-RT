@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 23:10:31 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/10 23:12:16 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:58:57 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static t_aabb	box_sphere(const t_sphere *s)
 {
 	float	r;
 
-	if (!s->uniform)
+	if (__builtin_expect(!s->uniform, 0))
 		return ((t_aabb){{-INFINITY, -INFINITY, -INFINITY},
 			{INFINITY, INFINITY, INFINITY}});
 	r = sqrtf(s->r2);

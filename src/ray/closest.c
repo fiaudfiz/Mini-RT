@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 22:12:40 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/10 22:50:20 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/11 18:14:33 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,8 @@ void	closest_pool(const t_world *w, t_shape_type type,
 	i = 0;
 	while (i < w->scene.pools[type].count)
 	{
+			if (i + 28 < w->scene.pools[type].count)
+    		__builtin_prefetch(&w->scene.pools->data + (i + 28), 0, 3);
 		t = shape_t(w, type, i, r);
 		if (t > 0.0f && t < best->t)
 		{

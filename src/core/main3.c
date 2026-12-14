@@ -54,7 +54,7 @@ static t_aabb	pool_box(const t_scene *s, t_shape_type type)
 
 void	build_boxes(t_scene *s)
 {
-	s->big_boite = pool_box(s, SHAPE_SPHERE);
+	s->sp_box = pool_box(s, SHAPE_SPHERE);
 	s->tri_box = pool_box(s, SHAPE_TRIANGLE);
 	s->cyl_box = pool_box(s, SHAPE_CYLINDER);
 }
@@ -262,9 +262,9 @@ int main(void)
     t_minirt minirt;
 
     ft_memset(&minirt, 0, sizeof(t_minirt));
-    if (!init_scene(&minirt))
+    if (__builtin_expect(!init_scene(&minirt), 0))
         return (1);
-    if (create_canva(&minirt))
+    if (__builtin_expect(create_canva(&minirt), 0))
         return (1);
     printf("sphere: %zu\n", sizeof(t_sphere));
     printf("shape: %zu\n", sizeof(t_shape));
