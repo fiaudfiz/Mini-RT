@@ -6,7 +6,7 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 12:39:58 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/11 11:38:50 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:17:28 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,7 +115,7 @@ void	closest_pool(const t_world *w, t_shape_type type,
 			const t_ray *r, t_intersection *best);
 
 /* ===================== INTERSECTIONS : tests par forme ===================== */
-float	sphere_hit_t(const t_sphere *s, const t_ray *ray);
+float	sphere_hit_slow(const t_sphere *s, const t_ray *ray);
 float	plane_hit_t(const t_plane *p, const t_ray *r);
 float	triangle_hit_t(const t_triangle *tr, const t_ray *r);
 float	cylinder_hit_t(const t_cylinder *c, const t_ray *r);
@@ -141,5 +141,26 @@ int		key_handler(int key, void *param);
 int		close_handler(void *param);
 int		handle_expose(void *param);
 void	destroy_minirt(t_minirt *minirt);
+
+static inline float	sphere_hit_t(const t_sphere *s, const t_ray *ray)
+{
+	t_vec3	oc;
+	float	h;
+	float	disc;
+
+	if (!s->uniform)
+		return (sphere_hit_slow(s, ray));
+	oc = sub_point(ray->origin, s->world_center);
+	h = dot(oc, ray->direction);
+	disc = h * h - (dot(oc, oc) - s->r2);
+	if (disc < 0.0f)
+		return (-1.0f);
+	disc = sqrtf(disc);
+	if (-h - disc > EPSILON)
+		return (-h - disc);
+	if (-h + disc > EPSILON)
+		return (-h + disc);
+	return (-1.0f);
+}
 
 #endif
