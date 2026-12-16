@@ -6,12 +6,13 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:11:05 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/10 23:16:32 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:37:14 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt.h"
 #include "light.h"
+#include "render.h"
+#include "minirt.h"
 #include <math.h>
 
 static t_color	ambient_term(const t_world *w, const t_material *m)

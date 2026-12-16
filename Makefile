@@ -29,7 +29,6 @@ SOURCES     := \
 	$(SRC_DIR)/camera/camera.c \
 	$(SRC_DIR)/color/color.c \
 	$(SRC_DIR)/light/light.c \
-	$(SRC_DIR)/light/shadow.c \
 	$(SRC_DIR)/matrix/matrix.c \
 	$(SRC_DIR)/parser/parser.c \
 	$(SRC_DIR)/parser/atod_dfa.c \
