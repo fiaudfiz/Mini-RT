@@ -11,17 +11,26 @@
 /* ************************************************************************** */
 
 #include "minirt.h"
-#include <stdio.h>
+#include "parser.h"
+#include "mlx.h"
+#include <stdlib.h>
 
+/* Звільняє все, що виділив парсер: пули фігур, список фігур, матеріали. */
 static void	destroy_scene(t_scene *scene)
 {
 	int	i;
 
 	i = 0;
 	while (i < SHAPE_TYPE_COUNT)
-		free(scene->pools[i++].data);
+	{
+		free(scene->pools[i].data);
+		scene->pools[i].data = NULL;
+		i++;
+	}
 	free(scene->shapes);
+	scene->shapes = NULL;
 	free(scene->materials);
+	scene->materials = NULL;
 }
 
 void	destroy_minirt(t_minirt *minirt)
@@ -35,6 +44,13 @@ void	destroy_minirt(t_minirt *minirt)
 		mlx_destroy_window(minirt->mlx, minirt->win);
 	if (minirt->mlx)
 		free(minirt->mlx);
+	minirt->mlx = NULL;
+}
+
+static int	usage_error(void)
+{
+	ft_putstr_fd("Error\nusage: ./miniRT <scene.rt>\n", 2);
+	return (1);
 }
 
 int	main(int argc, char **argv)
@@ -42,17 +58,20 @@ int	main(int argc, char **argv)
 	t_minirt	minirt;
 
 	if (argc != 2)
-		return (fprintf(stderr, "Error\nusage: ./miniRT scene.rt\n"), 1);
+		return (usage_error());
 	ft_memset(&minirt, 0, sizeof(t_minirt));
-	if (!parse_scene(argv[1], &minirt))
+	if (!parse_scene_file(argv[1], &minirt))
 		return (destroy_minirt(&minirt), 1);
-	build_boxes(&minirt.world.scene);
 	if (create_canva(&minirt))
+	{
+		ft_putstr_fd("Error\ncannot open window\n", 2);
 		return (destroy_minirt(&minirt), 1);
+	}
 	render(&minirt);
 	mlx_hook(minirt.win, 2, 1L << 0, key_handler, &minirt);
 	mlx_hook(minirt.win, 17, 0, close_handler, &minirt);
 	mlx_hook(minirt.win, 12, 0, handle_expose, &minirt);
 	mlx_loop(minirt.mlx);
+	destroy_minirt(&minirt);
 	return (0);
 }
