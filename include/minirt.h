@@ -14,34 +14,27 @@
 # define MINIRT_H
 
 # ifndef WIN_WIDTH
-#  define WIN_WIDTH 600
-# endif
-
-# ifndef AA
-#  define AA 2
+#  define WIN_WIDTH 800
 # endif
 
 # ifndef WIN_HEIGHT
-#  define WIN_HEIGHT 600
+#  define WIN_HEIGHT 800
 # endif
 
 # define EPSILON 0.0001f
 
-# include <math.h>
-# include <stdbool.h>
-# include <stdint.h>
-# include "shape.h"
-# include "ray.h"
-# include "light.h"
-# include "render.h"
+#include "shape.h"
+#include "ray.h"
+#include "light.h"
+#include "render.h"
 
 typedef struct s_ambiant
 {
-	t_color	color;
-	float	ratio;
-}	t_ambiant;
+    t_color color;
+    float   ratio;
+}t_ambiant;
 
-typedef struct s_pixel
+typedef struct  s_pixel
 {
     t_color color;
     int x;
@@ -64,7 +57,7 @@ typedef struct s_world
     int     total_shapes; //4
 } t_world;
 
-typedef struct s_cam
+typedef struct  s_cam
 {
     t_matrix4 transformation; //64
     t_matrix4 inverse_transformation; //64
@@ -95,9 +88,11 @@ typedef struct s_minirt
 } t_minirt;
 
 
-static inline bool	equal(float a, float b)
+static inline bool    equal(float a, float b)
 {
-	return (fabsf(a - b) < EPSILON);
+    if (fabsf(a - b) < EPSILON)
+        return (true);
+    return (false);
 }
 
 /* ===================== RENDU (pipeline principal) ===================== */
