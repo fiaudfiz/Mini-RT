@@ -69,6 +69,7 @@ t_color	lightning(const t_world *w, const t_comps *c, bool shadowed)
 	return (add_color(res, specular_term(w, c, m, lightv)));
 }
 
+
 t_color	shade_hit(const t_world *w, t_comps comps)
 {
 	bool	shadowed;

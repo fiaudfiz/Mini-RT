@@ -9,7 +9,7 @@
 /*   Updated: 2026/12/07 16:19:40 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
+/*
 #include "minirt.h"
 #include "ft_memory.h"
 #include "render.h"
@@ -38,14 +38,11 @@ void    destroy_minirt(t_minirt *minirt)
         return ;
     destroy_scene(&minirt->world.scene);
     if (minirt->mlx && minirt->img)
-        mlx_destroy_image(minirt->mlx, minirt->img);
-    if (minirt->mlx && minirt->win)
-        mlx_destroy_window(minirt->mlx, minirt->win);
-    if (minirt->mlx)
-    {
-        mlx_destroy_display(minirt->mlx);
-        free(minirt->mlx);
-    }
+		mlx_destroy_image(minirt->mlx, minirt->img);
+	if (minirt->mlx && minirt->win)
+		mlx_destroy_window(minirt->mlx, minirt->win);
+	if (minirt->mlx)
+		free(minirt->mlx);
 }
 
 static void init_camera(t_cam *camera)
@@ -515,4 +512,4 @@ int main(void)
     mlx_hook(minirt.win, 12, 0, handle_expose, &minirt);
     mlx_loop(minirt.mlx);
     return (0);
-}
+}*/

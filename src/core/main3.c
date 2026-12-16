@@ -78,15 +78,12 @@ void    destroy_minirt(t_minirt *minirt)
     if (!minirt)
         return ;
     destroy_scene(&minirt->world.scene);
-    if (minirt->mlx && minirt->img)
-        mlx_destroy_image(minirt->mlx, minirt->img);
-    if (minirt->mlx && minirt->win)
-        mlx_destroy_window(minirt->mlx, minirt->win);
-    if (minirt->mlx)
-    {
-        mlx_destroy_display(minirt->mlx);
-        free(minirt->mlx);
-    }
+  	if (minirt->mlx && minirt->img)
+		mlx_destroy_image(minirt->mlx, minirt->img);
+	if (minirt->mlx && minirt->win)
+		mlx_destroy_window(minirt->mlx, minirt->win);
+	if (minirt->mlx)
+		free(minirt->mlx);
 }
 
 static void init_camera(t_cam *camera)

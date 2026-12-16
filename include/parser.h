@@ -12,11 +12,6 @@
 # define PARSE_EPS 1e-6f
 # define PARSE_PI 3.14159265358979323846
 
-/*
-** Character classes (columns of the automaton table).
-** K_ELSE MUST be first (= 0): every char not in the table gets 0.
-** K_COUNT MUST be last: it equals the number of classes.
-*/
 typedef enum e_typesigne
 {
 	K_ELSE,
@@ -31,10 +26,6 @@ typedef enum e_typesigne
 	K_COUNT
 }	t_typesigne;
 
-/*
-** Automaton states (rows of the automaton table).
-** Active states first. S_ERR and S_ACC are final and MUST be last.
-*/
 typedef enum e_state
 {
 	S_START,
@@ -46,7 +37,6 @@ typedef enum e_state
 	S_ACC
 }	t_state;
 
-/* What ft_atod builds while reading one number. */
 typedef struct s_num
 {
 	long	n;
@@ -54,7 +44,6 @@ typedef struct s_num
 	int		frac;
 }	t_num;
 
-/* Lives only while the file is parsed. */
 typedef struct s_parser
 {
 	const char	*p;

@@ -26,26 +26,24 @@ int	parse_ambient(t_parser *ps)
 ** L <x,y,z> <ratio 0..1> <R,G,B>
 ** light_part() uses intensity as is, so the ratio goes inside it here.
 */
+
+
 int	parse_light(t_parser *ps)
 {
 	t_light	*l;
 	double	ratio;
-	t_color	c;
 
 	l = &ps->rt->world.light;
 	if (ps->count_l++)
 		return (0);
 	if (!(sep(&ps->p) && parse_point(&ps->p, &l->position)
 			&& sep(&ps->p) && ft_atod(&ps->p, &ratio)
-			&& sep(&ps->p) && parse_color(&ps->p, &c)
+			&& sep(&ps->p) && parse_color(&ps->p, &l->intensity)
 			&& end_of_line(&ps->p)))
 		return (0);
 	if (ratio < 0.0 || ratio > 1.0)
 		return (0);
 	l->brightness_ratio = (float)ratio;
-	l->intensity.r = c.r * (float)ratio;
-	l->intensity.g = c.g * (float)ratio;
-	l->intensity.b = c.b * (float)ratio;
 	return (1);
 }
 

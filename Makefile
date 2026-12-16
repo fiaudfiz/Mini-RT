@@ -49,7 +49,6 @@ SOURCES     := \
 	$(SRC_DIR)/ray/shape_hit.c \
 	$(SRC_DIR)/ray/closest.c \
 	$(SRC_DIR)/render/shape_box.c \
-	$(SRC_DIR)/light/shadow.c \
 	$(SRC_DIR)/matrix/create_matrix.c \
 	$(SRC_DIR)/matrix/matrix_operations.c
 
@@ -58,7 +57,7 @@ OBJECTS     := $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SOURCES))
 DEPENDENCES := $(OBJECTS:.o=.d)
 
 # Compiler flags
-CFLAGS      := -Wall -Wextra -Werror -std=gnu11 -march=native -fno-math-errno -fno-trapping-math -ffp-contract=fast -fopt-info-vec-all=vec-report.txt
+CFLAGS      := -Wall -Wextra -Werror -std=gnu11 -march=native -fno-math-errno -fno-trapping-math -ffp-contract=fast -Rpass-missed=loop-vectorize
 CPPFLAGS    := -I$(INC_DIR) -I$(LIBFT_DIR)/include
 LDFLAGS     :=
 LDLIBS      := $(LIBFT)

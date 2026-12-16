@@ -1,0 +1,33 @@
+[
+  {
+    "file": "src/core/main3.c",
+    "arguments": [
+      "/usr/bin/cc",
+      "-Iinclude",
+      "-Isrc/lib/libft/include",
+      "-Isrc/lib/minilibx/minilibx_macos_metal/minilibx_mms_20200219",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-std=gnu11",
+      "-march=native",
+      "-fno-math-errno",
+      "-fno-trapping-math",
+      "-ffp-contract=fast",
+      "-Rpass-missed=loop-vectorize",
+      "-O3",
+      "-g",
+      "-save-temps=obj",
+      "-MMD",
+      "-MP",
+      "-MF",
+      "obj/release/core/main3.d",
+      "-c",
+      "src/core/main3.c",
+      "-o",
+      "obj/release/core/main3.o"
+    ],
+    "directory": "/Users/yanayuskiv/42/minirt",
+    "output": "obj/release/core/main3.o"
+  }
+]
