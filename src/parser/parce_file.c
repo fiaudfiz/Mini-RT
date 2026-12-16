@@ -3,6 +3,8 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <time.h>
+#include <stdio.h>
 
 static bool	parse_error(const char *msg, int line)
 {
@@ -78,7 +80,10 @@ bool	parse_scene_file(const char *path, t_minirt *rt)
 	char		*text;
 	int			fd;
 	bool		ok;
+	struct timespec start;
+    struct timespec end;
 
+	clock_gettime(CLOCK_MONOTONIC, &start);
 	if (!has_rt_ext(path))
 		return (parse_error("scene file must end with .rt", 0));
 	fd = open(path, O_RDONLY);
@@ -95,5 +100,9 @@ bool	parse_scene_file(const char *path, t_minirt *rt)
 		return (parse_error("invalid line", ps.line));
 	if (ps.count_c != 1)
 		return (parse_error("the scene needs one camera C", 0));
+	clock_gettime(CLOCK_MONOTONIC, &end);
+    printf("Parseur time: %.3f seconds\n",
+		(end.tv_sec - start.tv_sec)
+		+ (end.tv_nsec - start.tv_nsec) / 1000000000.0);
 	return (true);
 }
