@@ -20,7 +20,7 @@ t_color	color_at(const t_world *world, t_ray ray)
 	t_comps			comps;
 
 	if (!closest_hit(world, &ray, &hit))
-		return ((t_color){1.0f, 1.0f, 1.0f});
+		return ((t_color){0.0f, 0.0f, 0.0f});
 	comps = prepare_computation(&hit, ray, world);
 	return (shade_hit(world, comps));
 }
