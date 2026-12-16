@@ -22,13 +22,14 @@ MLX_ROOT    := $(LIB_DIR)/minilibx
 LIBFT       := $(LIBFT_DIR)/libft.a
 
 SOURCES     := \
-	$(SRC_DIR)/core/main3.c \
+	$(SRC_DIR)/core/main.c \
 	$(SRC_DIR)/core/canva.c \
 	$(SRC_DIR)/core/world.c \
 	$(SRC_DIR)/core/handler.c \
 	$(SRC_DIR)/camera/camera.c \
 	$(SRC_DIR)/color/color.c \
 	$(SRC_DIR)/light/light.c \
+	$(SRC_DIR)/light/shadow.c \
 	$(SRC_DIR)/matrix/matrix.c \
 	$(SRC_DIR)/parser/parser.c \
 	$(SRC_DIR)/parser/atod_dfa.c \
@@ -56,7 +57,7 @@ OBJECTS     := $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SOURCES))
 DEPENDENCES := $(OBJECTS:.o=.d)
 
 # Compiler flags
-CFLAGS      := -Wall -Wextra -Werror -std=gnu11 -march=native -fno-math-errno -fno-trapping-math -ffp-contract=fast -Rpass-missed=loop-vectorize
+CFLAGS      := -Wall -Wextra -Werror -std=gnu11 -march=native -fno-math-errno -fno-trapping-math -ffp-contract=fast
 CPPFLAGS    := -I$(INC_DIR) -I$(LIBFT_DIR)/include
 LDFLAGS     :=
 LDLIBS      := $(LIBFT)
