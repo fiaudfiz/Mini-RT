@@ -1,7 +1,7 @@
 NAME        := miniRT
 NAME_DEBUG  := miniRT_debug
 
-CC          := cc
+CC          := gcc
 MAKE        := make
 RM          := rm -f
 RMRF        := rm -rf
@@ -58,7 +58,7 @@ OBJECTS     := $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SOURCES))
 DEPENDENCES := $(OBJECTS:.o=.d)
 
 # Compiler flags
-CFLAGS      := -Wall -Wextra -Werror -std=gnu11 -march=native -fno-math-errno -fno-trapping-math -ffp-contract=fast -fopt-info-vec-missed
+CFLAGS      := -Wall -Wextra -Werror -std=gnu11 -march=native -fno-math-errno -fno-trapping-math -ffp-contract=fast -fopt-info-vec-all=vec-report.txt
 CPPFLAGS    := -I$(INC_DIR) -I$(LIBFT_DIR)/include
 LDFLAGS     :=
 LDLIBS      := $(LIBFT)
