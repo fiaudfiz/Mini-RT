@@ -24,40 +24,7 @@
 #define SPHERE_RADIUS 1.0f
 #define SPHERE_SPACING 2.0f
 
-static void	box_merge(t_aabb *a, const t_aabb *b)
-{
-	a->min.x = fminf(a->min.x, b->min.x);
-	a->min.y = fminf(a->min.y, b->min.y);
-	a->min.z = fminf(a->min.z, b->min.z);
-	a->max.x = fmaxf(a->max.x, b->max.x);
-	a->max.y = fmaxf(a->max.y, b->max.y);
-	a->max.z = fmaxf(a->max.z, b->max.z);
-}
 
-static t_aabb	pool_box(const t_scene *s, t_shape_type type)
-{
-	t_aabb		box;
-	t_aabb		cur;
-	uint32_t	i;
-
-	box = (t_aabb){{INFINITY, INFINITY, INFINITY},
-	{-INFINITY, -INFINITY, -INFINITY}};
-	i = 0;
-	while (i < s->pools[type].count)
-	{
-		cur = shape_box(s, type, i);
-		box_merge(&box, &cur);
-		i++;
-	}
-	return (box);
-}
-
-void	build_boxes(t_scene *s)
-{
-	s->sp_box = pool_box(s, SHAPE_SPHERE);
-	s->tri_box = pool_box(s, SHAPE_TRIANGLE);
-	s->cyl_box = pool_box(s, SHAPE_CYLINDER);
-}
 
 static void destroy_scene(t_scene *scene)
 {
