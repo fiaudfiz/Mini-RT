@@ -17,6 +17,7 @@
 #include "ray.h"
 #include <stdbool.h>
 
+
 typedef struct s_comps
 {
     t_shape         obj;
@@ -36,6 +37,7 @@ static inline t_ray transform(const t_ray *r, const t_matrix4 *t)
     new.origin = mult_matrix4_point(t, &r->origin);
     return (new);
 }
+
 
 t_matrix4    translation(float x, float y, float z);
 t_matrix4    scaling(float x, float y, float z);

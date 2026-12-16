@@ -13,17 +13,15 @@
 #ifndef LIGHT_H
 # define LIGHT_H
 
-#include "geometry_type.h"
+# include "geometry_type.h"
 
 typedef struct s_light
 {
-    //t_vec3 lv;
-    t_color intensity;
-    t_point position;
-    float   brightness_ratio;
-}t_light;
+	t_color	intensity;
+	t_point	position;
+	float	brightness_ratio;
+}	t_light;
 
-t_vec3  reflect(t_vec3 in, t_vec3 normal);
-
+t_vec3	reflect(t_vec3 in, t_vec3 normal);
 
 #endif

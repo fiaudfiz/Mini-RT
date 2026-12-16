@@ -1,4 +1,3 @@
-
 NAME        := miniRT
 NAME_DEBUG  := miniRT_debug
 
@@ -11,10 +10,10 @@ MKDIR       := mkdir -p
 MODE        ?= release
 PLATFORM    := $(shell uname -s)
 
-# Directories
 SRC_DIR     := src
 INC_DIR     := include
 OBJ_DIR     := obj/$(MODE)
+TEST_DIR    := test/integration
 
 LIB_DIR     := src/lib
 LIBFT_DIR   := $(LIB_DIR)/libft
@@ -22,7 +21,6 @@ MLX_ROOT    := $(LIB_DIR)/minilibx
 
 LIBFT       := $(LIBFT_DIR)/libft.a
 
-# Sources
 SOURCES     := \
 	$(SRC_DIR)/core/main3.c \
 	$(SRC_DIR)/core/canva.c \
@@ -31,8 +29,18 @@ SOURCES     := \
 	$(SRC_DIR)/camera/camera.c \
 	$(SRC_DIR)/color/color.c \
 	$(SRC_DIR)/light/light.c \
+	$(SRC_DIR)/light/shadow.c \
 	$(SRC_DIR)/matrix/matrix.c \
 	$(SRC_DIR)/parser/parser.c \
+	$(SRC_DIR)/parser/atod_dfa.c \
+	$(SRC_DIR)/parser/pars_halpers.c \
+	$(SRC_DIR)/parser/parse_fields.c \
+	$(SRC_DIR)/parser/parse_elements.c \
+	$(SRC_DIR)/parser/parse_shapes.c \
+	$(SRC_DIR)/parser/scene_add.c \
+	$(SRC_DIR)/parser/scene_shapes.c \
+	$(SRC_DIR)/parser/parce_scene.c \
+	$(SRC_DIR)/parser/parce_file.c \
 	$(SRC_DIR)/ray/ray.c \
 	$(SRC_DIR)/ray/normal.c \
 	$(SRC_DIR)/render/render.c \
@@ -55,7 +63,6 @@ CPPFLAGS    := -I$(INC_DIR) -I$(LIBFT_DIR)/include
 LDFLAGS     :=
 LDLIBS      := $(LIBFT)
 
-# Platform configuration
 ifeq ($(PLATFORM),Linux)
 	MLX_DIR    := $(MLX_ROOT)/minilibx-linux
 	MLX_LIB    := $(MLX_DIR)/libmlx.a
@@ -72,7 +79,6 @@ else
 	$(error Unsupported platform: $(PLATFORM))
 endif
 
-# Build modes
 ifeq ($(MODE),debug)
 	CFLAGS += -O0 -g3 -g -fno-omit-frame-pointer
 #	LDFLAGS += -fsanitize=address,undefined
@@ -82,11 +88,9 @@ else
 	TARGET := $(NAME)
 endif
 
-# Preserve compiler intermediate files (.i and .s)
 CFLAGS += -save-temps=obj
 
-# Default target
-.PHONY: all build debug release clean fclean re
+.PHONY: all build debug release clean fclean re test test_debug test_render
 
 all: release
 
@@ -98,25 +102,29 @@ debug:
 
 build: $(TARGET)
 
-# Compile MiniRT
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@$(MKDIR) $(dir $@)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -MF $(@:.o=.d) -c $< -o $@
 
-# Build Libft
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
-# Build MinilibX
 $(MLX_LIB):
 	$(MAKE) -C $(MLX_DIR)
 
-# Link executable
 $(TARGET): $(OBJECTS) $(LIBFT) $(MLX_LIB)
 	$(CC) $(LDFLAGS) $(OBJECTS) $(LDLIBS) -o $@
 
-# Include dependencies
 -include $(DEPENDENCES)
+
+test: release
+	./$(TEST_DIR)/test_errors.sh ./$(NAME)
+
+test_debug: debug
+	./$(TEST_DIR)/test_errors.sh ./$(NAME_DEBUG)
+
+test_render: release
+	./$(TEST_DIR)/run_scenes.sh ./$(NAME)
 
 clean:
 	$(RMRF) obj

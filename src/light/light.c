@@ -10,9 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "light.h"
-#include "render.h"
 #include "minirt.h"
+#include "light.h"
 #include <math.h>
 
 static t_color	ambient_term(const t_world *w, const t_material *m)

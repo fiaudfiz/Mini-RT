@@ -115,6 +115,7 @@ typedef struct s_scene
     uint32_t        shape_count; //nombre total de shape
     uint32_t        shape_capacity; //????
     uint32_t        material_count; //nombre total de material differents
+    uint32_t        material_capacity;
 }   t_scene;
 
 
