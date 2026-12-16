@@ -6,14 +6,49 @@
 /*   By: fiaudfiz <fiaudfiz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 23:23:03 by fiaudfiz          #+#    #+#             */
-/*   Updated: 2026/12/10 23:23:12 by fiaudfiz         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:47:50 by fiaudfiz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
-#include "parser.h"
+#include <stdio.h>
 #include "mlx.h"
-#include <stdlib.h>
+#include "parser.h"
+
+static void	box_merge(t_aabb *a, const t_aabb *b)
+{
+	a->min.x = fminf(a->min.x, b->min.x);
+	a->min.y = fminf(a->min.y, b->min.y);
+	a->min.z = fminf(a->min.z, b->min.z);
+	a->max.x = fmaxf(a->max.x, b->max.x);
+	a->max.y = fmaxf(a->max.y, b->max.y);
+	a->max.z = fmaxf(a->max.z, b->max.z);
+}
+
+static t_aabb	pool_box(const t_scene *s, t_shape_type type)
+{
+	t_aabb		box;
+	t_aabb		cur;
+	uint32_t	i;
+
+	box = (t_aabb){{INFINITY, INFINITY, INFINITY},
+	{-INFINITY, -INFINITY, -INFINITY}};
+	i = 0;
+	while (i < s->pools[type].count)
+	{
+		cur = shape_box(s, type, i);
+		box_merge(&box, &cur);
+		i++;
+	}
+	return (box);
+}
+
+void	build_boxes(t_scene *s)
+{
+	s->sp_box = pool_box(s, SHAPE_SPHERE);
+	s->tri_box = pool_box(s, SHAPE_TRIANGLE);
+	s->cyl_box = pool_box(s, SHAPE_CYLINDER);
+}
 
 /* Звільняє все, що виділив парсер: пули фігур, список фігур, матеріали. */
 static void	destroy_scene(t_scene *scene)
